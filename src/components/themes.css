@@ -1,0 +1,157 @@
+:root {
+  /* Ttech brand colors and contrast-adjusted text shades. */
+  --navy: #071B36;
+  --cobalt: #2059E8;
+  --cyan: #00D5F5;
+  --accent-ink: #006D84;
+  --text-link: var(--cobalt);
+  --text-heading: var(--navy);
+  --tt-blue: var(--cobalt);
+  --brand-type: linear-gradient(105deg, var(--cobalt) 8%, var(--accent-ink) 96%);
+  --brand-action: linear-gradient(112deg, var(--cobalt), #1244BE);
+  --gradient-primary: var(--brand-action);
+  --text-muted: #60718c;
+}
+html.dark, html.dark body { color-scheme: dark; }
+html.dark {
+  --accent-ink: var(--cyan);
+  --brand-type: linear-gradient(105deg, #6096FF 5%, var(--cyan) 95%);
+  --tt-ink: #040F21;
+  --bg-page: var(--tt-ink);
+  --bg-surface: var(--navy);
+  --bg-tint: #06152B;
+  --border-color: #273952;
+  --accent-tint: #172d50;
+  --text-heading: #f5f9ff;
+  --text-body: #becce1;
+  --text-muted: #97abc7;
+  --text-link: #80b6ff;
+  --primary-dark: #a8ccff;
+  --tt-blue: #66a6ff;
+  --shadow-card: 0 14px 34px #0003;
+}
+.tt-theme {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-tint);
+  color: var(--text-heading);
+  border-radius: 50%;
+  transition: color .2s, background .2s;
+}
+.tt-theme:hover { color: var(--text-link); background: var(--accent-tint); }
+.light .tt-theme svg:first-child, .dark .tt-theme svg:last-child { display:none; }
+.tt-tools { gap: clamp(12px,1.4vw,24px); }
+@media(max-width: 1100px) {
+  .tt-nav { gap: 14px; }
+  .tt-bar { gap: 10px; }
+}
+@media(max-width: 740px) {
+  .tt-tools { gap: 10px; }
+  .tt-tools .tt-btn { padding-inline: 13px; gap: 6px; }
+  .tt-theme { width: 36px; height: 36px; }
+}
+@media(max-width: 410px) {
+  .tt-tools .tt-btn svg { display:none; }
+  .tt-tools .tt-btn { padding-inline: 10px; font-size: 12px; }
+  .tt-tools { gap: 7px; }
+}
+
+/* Daylight palette for the navigation, hero and technology strip. */
+.light .tt-header {
+  background: #ffffffef;
+  border-color: var(--border-color);
+  color: var(--text-heading);
+}
+.light :is(.tt-header,.tt-drawer,.tt-footer) .tt-brand,
+.light .tt-hero-art, .light .tt-landing img {
+  filter: invert(1) hue-rotate(180deg) saturate(1.35) contrast(1.12);
+  mix-blend-mode: multiply;
+}
+.light .tt-nav, .light .tt-drawer p, .light .tt-drawer .tt-contacts :is(a,span),
+.light .tt-mobile-links details a { color: #344867; }
+.light .tt-menu span { background: var(--navy); }
+.light .tt-nav :is(.active,a:hover,button:hover,button[aria-expanded=true]),
+.light .tt-hero .tt-kicker, .light .tt-scroll:hover, .light .tt-drawer .tt-contacts svg,
+.light .tt-landing .tt-kicker { color: var(--text-link); }
+.light .tt-dropdown, .light .tt-drawer {
+  background: white;
+  color: var(--text-heading);
+  border-color: var(--border-color);
+  box-shadow: 0 14px 45px #173d781c;
+}
+.light .tt-dropdown a:is(:hover,:focus-visible) { background:var(--accent-tint); color:var(--text-link); }
+.light .tt-mobile-links :is(a,summary) { border-color: var(--border-color); }
+.light .tt-drawer .tt-dialog-inner:before { display:none; }
+.light .tt-hero, .light .tt-landing {
+  color:var(--text-heading);
+  background: radial-gradient(ellipse at 76% 46%, #CDEFFC, transparent 54%), linear-gradient(118deg, #fff, #EFF6FF);
+}
+.light :is(.tt-hero h1,.tt-watch,.tt-drawer h2,.tt-drawer .tt-close,.tt-landing h1,.tt-landing .tt-text-link) { color:var(--navy); }
+.light :is(.tt-intro,.tt-scroll,.tt-landing h1 + p) { color: #425878; }
+.light .tt-watch span { border-color:#b0c7ec; color:var(--text-link); }
+.light .tt-watch:hover span, .light .tt-close:hover { color:white; }
+.light .tt-stack { background:white; border-color:var(--border-color); }
+.light .tt-tech { color:#465b78; }
+.light .tt-tech img { filter:brightness(0) saturate(100%) invert(33%) sepia(14%) saturate(980%) hue-rotate(176deg); }
+.light .tt-tech:hover { color:var(--text-link); }
+.light .tt-tech:hover img { filter:brightness(0) saturate(100%) invert(30%) sepia(93%) saturate(2500%) hue-rotate(210deg); }
+
+/* Night palette for the service deck, project forms and company sections. */
+.dark :is(.card-substrate,.glass-panel,.tt-process,.tt-service-face) { background:var(--bg-surface); }
+.dark .tt-home { background:var(--bg-page); color:var(--text-heading); }
+.dark .tt-services { --stack-bg:var(--bg-tint); --stack-line:#304665; }
+.dark .tt-questions { background:var(--bg-tint); }
+.dark .tt-service-copy h3 { color:var(--text-heading); }
+.dark :is(.tt-question p,.tt-about,.tt-service-copy p,.tt-metrics p,.tt-steps button) { color:var(--text-body); }
+.dark :is(.tt-steps,.tt-metrics,.tt-metrics > div,.tt-question) { border-color:var(--border-color); }
+.dark :is(.tt-kicker,.tt-service-number,.tt-text-link,.tt-steps button:hover,.tt-steps button[aria-pressed=true],.tt-metrics strong,.tt-metrics strong span,.tt-question svg,.text-primary) { color:var(--text-link); }
+.dark input::placeholder, .dark textarea::placeholder { color:var(--text-muted); }
+
+.light .tt-home .tt-night {
+  color:var(--text-heading);
+  background:linear-gradient(160deg,#fff,#E5F7FC);
+}
+.light .tt-footer { background:white; color:var(--text-body); }
+.light :is(.tt-footer,.tt-copyright) { border-color:var(--border-color); }
+.light :is(.tt-project h3,.tt-count,.tt-footer h3) { color:var(--text-heading); }
+.light :is(.tt-project-content p,.tt-total) { color:var(--text-body); }
+.light :is(.tt-project-content .tt-project-type,.tt-night .tt-kicker,.tt-night .tt-text-link,.tt-footer .tt-text-link,.tt-footer a:hover) { color:var(--text-link); }
+.light :is(.tt-footer,.tt-project,.tt-drawer) .tt-circle:not(:hover) {
+  color:var(--text-heading);
+  border-color:#bccee8;
+}
+.light :is(.tt-footer,.tt-drawer) a[aria-label^="Follow us"] {
+  color:var(--text-link);
+  background:var(--bg-tint);
+  border-color:var(--border-color);
+}
+.light :is(.tt-footer,.tt-drawer) a[aria-label^="Follow us"]:hover { color:var(--brand); }
+
+.tt-home .tt-gradient, .tt-hero h1 em, .bg-clip-text.text-transparent {
+  background-image: var(--brand-type);
+}
+.tt-btn, [data-chat-fab] > button[aria-expanded='false'] {
+  background: var(--brand-action);
+}
+.tt-kicker:before, .tt-nav .active:after {
+  background: linear-gradient(90deg, var(--cobalt), var(--cyan));
+}
+html:is(.light,.dark) :is(.tt-hero,.tt-home,.tt-landing) .tt-kicker,
+html:is(.light,.dark) .tt-project-content .tt-project-type,
+html:is(.light,.dark) .tt-service-number,
+html:is(.light,.dark) .tt-scroll svg,
+html:is(.light,.dark) .tt-service-copy li svg {
+  color: var(--accent-ink);
+}
+.dark .tt-header { background: rgb(4 15 33 / 95%); }
+.dark .tt-hero {
+  background: radial-gradient(ellipse at 75% 55%, #06335566, transparent 53%),
+              linear-gradient(115deg, var(--navy), #020916 74%);
+}
+.dark .tt-stack { background: var(--navy); }
+.dark .tt-tech { color: #C0D1EB; }
+.dark .tt-nav :is(a,button):hover, .dark .tt-theme:hover { color: var(--cyan); }
+.dark .tt-service-face { box-shadow: 0 18px 50px -24px #0009; }

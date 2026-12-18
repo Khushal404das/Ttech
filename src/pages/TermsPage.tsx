@@ -14,13 +14,13 @@ export default function TermsPage() {
         description="Review the terms and conditions for custom software development, SaaS platform engineering, sprint deliverables, and IP ownership with Ttech SOLUTIONS."
         canonical="/terms"
       />
-      <main className="flex-1 pt-24 pb-16 bg-[#F8FBFF]">
+      <main className="flex-1 pt-24 pb-16 bg-(--bg-page)">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
           <div className="mb-8">
             <Link
               to="/"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8] transition-colors"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-(color:--text-link) hover:text-(color:--text-link) transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
               Back to Home
@@ -28,24 +28,24 @@ export default function TermsPage() {
           </div>
 
           {/* Header */}
-          <div className="p-8 sm:p-12 rounded-3xl bg-white border border-[#DCE8F8] shadow-sm mb-12">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-[#EAF2FF] border border-[#DCE8F8] text-[#2563EB] text-xs font-semibold mb-4">
-              <FileCheck className="w-4 h-4 text-[#2563EB]" />
+          <div className="p-8 sm:p-12 rounded-3xl bg-(--bg-surface) border border-(--border-color) shadow-sm mb-12">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-(--accent-tint) border border-(--border-color) text-(color:--text-link) text-xs font-semibold mb-4">
+              <FileCheck className="w-4 h-4 text-(color:--text-link)" />
               <span>Commercial Terms</span>
             </div>
-            <h1 className="text-3xl sm:text-5xl font-extrabold text-[#0B1220] font-display tracking-tight mb-4">
+            <h1 className="text-3xl sm:text-5xl font-extrabold text-(color:--text-heading) font-display tracking-tight mb-4">
               Terms & Conditions
             </h1>
-            <p className="text-sm text-[#475569] flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-[#2563EB]" />
+            <p className="text-sm text-(color:--text-body) flex items-center gap-2">
+              <Calendar className="w-4 h-4 text-(color:--text-link)" />
               <span>Effective Date: {lastUpdated}</span>
             </p>
           </div>
 
           {/* Terms Body */}
-          <div className="p-8 sm:p-12 rounded-3xl bg-white border border-[#DCE8F8] shadow-sm space-y-10 text-[#475569] text-sm sm:text-base leading-relaxed">
+          <div className="p-8 sm:p-12 rounded-3xl bg-(--bg-surface) border border-(--border-color) shadow-sm space-y-10 text-(color:--text-body) text-sm sm:text-base leading-relaxed">
             <section>
-              <h2 className="text-xl sm:text-2xl font-bold text-[#0B1220] font-display mb-3">
+              <h2 className="text-xl sm:text-2xl font-bold text-(color:--text-heading) font-display mb-3">
                 1. Engagement Overview & Scope of Work
               </h2>
               <p className="mb-3">
@@ -57,8 +57,8 @@ export default function TermsPage() {
             </section>
 
             <section>
-              <h2 className="text-xl sm:text-2xl font-bold text-[#0B1220] font-display mb-3 flex items-center gap-2.5">
-                <Award className="w-5 h-5 text-[#2563EB]" />
+              <h2 className="text-xl sm:text-2xl font-bold text-(color:--text-heading) font-display mb-3 flex items-center gap-2.5">
+                <Award className="w-5 h-5 text-(color:--text-link)" />
                 2. 100% Intellectual Property (IP) Ownership
               </h2>
               <p className="mb-3">
@@ -78,8 +78,8 @@ export default function TermsPage() {
             </section>
 
             <section>
-              <h2 className="text-xl sm:text-2xl font-bold text-[#0B1220] font-display mb-3 flex items-center gap-2.5">
-                <CheckCircle2 className="w-5 h-5 text-[#2563EB]" />
+              <h2 className="text-xl sm:text-2xl font-bold text-(color:--text-heading) font-display mb-3 flex items-center gap-2.5">
+                <CheckCircle2 className="w-5 h-5 text-(color:--text-link)" />
                 3. Milestone Billing & Payment Terms
               </h2>
               <p className="mb-3">
@@ -96,7 +96,7 @@ export default function TermsPage() {
             </section>
 
             <section>
-              <h2 className="text-xl sm:text-2xl font-bold text-[#0B1220] font-display mb-3">
+              <h2 className="text-xl sm:text-2xl font-bold text-(color:--text-heading) font-display mb-3">
                 4. 30-Day Post-Launch Warranty
               </h2>
               <p className="mb-3">
@@ -109,7 +109,7 @@ export default function TermsPage() {
             </section>
 
             <section>
-              <h2 className="text-xl sm:text-2xl font-bold text-[#0B1220] font-display mb-3">
+              <h2 className="text-xl sm:text-2xl font-bold text-(color:--text-heading) font-display mb-3">
                 5. Client Responsibilities & Timely Reviews
               </h2>
               <p>
@@ -118,8 +118,8 @@ export default function TermsPage() {
             </section>
 
             <section>
-              <h2 className="text-xl sm:text-2xl font-bold text-[#0B1220] font-display mb-3 flex items-center gap-2.5">
-                <ShieldAlert className="w-5 h-5 text-[#2563EB]" />
+              <h2 className="text-xl sm:text-2xl font-bold text-(color:--text-heading) font-display mb-3 flex items-center gap-2.5">
+                <ShieldAlert className="w-5 h-5 text-(color:--text-link)" />
                 6. Limitation of Liability
               </h2>
               <p>
@@ -128,7 +128,7 @@ export default function TermsPage() {
             </section>
 
             <section>
-              <h2 className="text-xl sm:text-2xl font-bold text-[#0B1220] font-display mb-3">
+              <h2 className="text-xl sm:text-2xl font-bold text-(color:--text-heading) font-display mb-3">
                 7. Governing Law & Dispute Resolution
               </h2>
               <p>
@@ -137,24 +137,24 @@ export default function TermsPage() {
             </section>
 
             <section>
-              <h2 className="text-xl sm:text-2xl font-bold text-[#0B1220] font-display mb-3">
+              <h2 className="text-xl sm:text-2xl font-bold text-(color:--text-heading) font-display mb-3">
                 8. Contact Information
               </h2>
-              <div className="p-6 rounded-2xl bg-[#F8FBFF] border border-[#DCE8F8] space-y-3">
+              <div className="p-6 rounded-2xl bg-(--bg-page) border border-(--border-color) space-y-3">
                 <div className="flex items-center gap-3">
-                  <Mail className="w-5 h-5 text-[#2563EB]" />
+                  <Mail className="w-5 h-5 text-(color:--text-link)" />
                   <a
                     href="mailto:teatech.solutionz@gmail.com"
-                    className="font-medium text-[#2563EB] hover:underline"
+                    className="font-medium text-(color:--text-link) hover:underline"
                   >
                     teatech.solutionz@gmail.com
                   </a>
                 </div>
                 <div className="flex items-center gap-3">
-                  <Phone className="w-5 h-5 text-[#2563EB]" />
+                  <Phone className="w-5 h-5 text-(color:--text-link)" />
                   <a
                     href="tel:+923489763998"
-                    className="font-medium text-[#2563EB] hover:underline"
+                    className="font-medium text-(color:--text-link) hover:underline"
                   >
                     +92 348 9763998
                   </a>

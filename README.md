@@ -11,24 +11,39 @@
 
 ---
 
-## 🚀 Quick Start
+## Interactive website
 
-### Prerequisites
-- Node.js 18+ 
-- npm or yarn
+Use Node.js 22.12 or newer. The project was tested with Node.js 24. Unzip the project and run these commands from the folder containing `package.json`.
 
-### Installation
-
-```bash
-# Install dependencies
-npm install --legacy-peer-deps
-
-# Start development server
+```sh
+npm ci
 npm run dev
-
-# Open browser
-# http://localhost:3000
 ```
+
+Open `http://localhost:3000`. To check the production version with the inquiry and chat endpoints, run the following in a POSIX shell after stopping the development server.
+
+```sh
+npm run lint
+npm run build
+NODE_ENV=production npm start
+```
+
+### Content and media
+
+- The Blue Glass logo is in `public/studio/blue-glass.webp` with the original PNG in `brand/`. The earlier logo demo in `brand/Ttech-Logo.html` is separate. The larger cup's animated paths align with `public/studio/ttech.webp`. Adjust them if you change the illustration. Both versions honor reduced motion preferences.
+
+- Edit the three rotating headlines and links in `src/components/HeroSection.tsx` and the stacked service cards, process and FAQ selection in `src/pages/HomePage.tsx`.
+- The case studies in `src/data/projects.ts` supply the product menu, project carousel and portfolio. The 22-second silent video in `public/studio/showreel.mp4` is a separate export. Replace that file when changing the reel.
+- The generated glass artwork and the Simple Icons technology marks live in `public/studio/`. The DM Sans and Manrope fonts come from Fontsource and load locally.
+- Edit the service pages in `src/data/landingPages.ts`. Check the estimates in `src/components/ProjectEstimatorSection.tsx` against your current rates before publishing. The new mobile option uses your listed $5,000 starting price and 6–10 week timeline, with the existing feature and urgency calculations.
+
+### Hosting and leads
+
+- A production build creates 18 pre-rendered routes under `dist/`. Run the Node server or the included Cloudflare Worker to handle form submissions and chat. Serving the static folder alone omits those API routes.
+- The Node server writes confirmed inquiries to `data/inquiries.jsonl`. Use persistent storage and keep that folder private. Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` and `INQUIRY_TO` on the server to email inquiries.
+- On Cloudflare, configure the notification secrets described in `worker/index.ts` for Resend or Telegram. The Worker has no local inquiry file. Keep private keys out of the client bundle.
+- Without a Gemini API key, chat uses the included Ttech advisor. The booking link uses WhatsApp unless you provide `VITE_BOOKING_URL`. Analytics and its consent prompt stay off unless you set `VITE_GA_MEASUREMENT_ID`. Rebuild after changing any Vite variables.
+- See `env.example` for the optional integration settings. Test the live notification channel with your own contact details before taking real inquiries.
 
 ---
 

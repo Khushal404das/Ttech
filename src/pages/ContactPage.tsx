@@ -35,7 +35,7 @@ export default function ContactPage() {
       <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-[#2563EB] transition-colors hover:text-[#1D4ED8]"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-(color:--text-link) transition-colors hover:text-(color:--text-link)"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to home

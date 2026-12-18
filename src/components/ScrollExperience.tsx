@@ -20,6 +20,7 @@ export function ScrollExperience() {
 
     const lenis = new Lenis({
       lerp: 0.1,
+      prevent: (node) => Boolean(node.closest('dialog, .tt-dropdown, [data-lenis-prevent]')),
       smoothWheel: true,
       syncTouch: false,
     });
@@ -42,61 +43,41 @@ export function ScrollExperience() {
     };
   }, []);
 
-  // Multi-tier scroll reset whenever the route/pathname changes
+  // A lazy route can mount its anchor after the first navigation effect.
   useLayoutEffect(() => {
-    if ('scrollRestoration' in window.history) {
-      window.history.scrollRestoration = 'manual';
-    }
+    if (location.hash) return;
+    lenisRef.current?.scrollTo(0, { immediate: true, force: true });
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [location.key, location.hash]);
 
-    if (!location.hash) {
-      const resetScroll = () => {
-        if (lenisRef.current) {
-          lenisRef.current.stop();
-          lenisRef.current.scrollTo(0, { immediate: true, force: true });
-          lenisRef.current.start();
-        }
-        window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
-        document.documentElement.scrollTop = 0;
-        document.body.scrollTop = 0;
-      };
-
-      // 1. Immediate synchronous reset
-      resetScroll();
-
-      // 2. Next animation frame (DOM render pass)
-      const rafId = requestAnimationFrame(resetScroll);
-
-      // 3. Timed fallbacks for slow component mounts or async transitions
-      const t1 = setTimeout(resetScroll, 50);
-      const t2 = setTimeout(resetScroll, 150);
-
-      return () => {
-        cancelAnimationFrame(rafId);
-        clearTimeout(t1);
-        clearTimeout(t2);
-      };
-    }
-  }, [location.pathname]);
-
-  // Handle smooth scroll to anchor when hash exists
   useEffect(() => {
-    if (location.hash) {
-      const id = location.hash.replace('#', '');
-      const el = document.getElementById(id);
-      if (el) {
-        const timeout = setTimeout(() => {
-          if (lenisRef.current) {
-            lenisRef.current.scrollTo(el, { offset: -80, duration: 1.2 });
-          } else {
-            el.scrollIntoView({ behavior: 'smooth' });
-          }
-        }, 120);
-        return () => clearTimeout(timeout);
-      }
+    if (!location.hash) return;
+    const id = location.hash.slice(1);
+    let frame = 0;
+    const observer = new MutationObserver(findTarget);
+    function findTarget() {
+      const target = document.getElementById(id);
+      if (!target) return;
+      observer.disconnect();
+      frame = requestAnimationFrame(() => {
+        const header = document.querySelector('header')?.offsetHeight ?? 90;
+        const top = target.getBoundingClientRect().top + window.scrollY - header - 8;
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (lenisRef.current && !reduced) {
+          lenisRef.current.resize();
+          lenisRef.current.scrollTo(top, { duration: 0.9, force: true });
+        } else {
+          window.scrollTo({ top, behavior: reduced ? 'instant' : 'smooth' });
+        }
+      });
     }
-  }, [location.pathname, location.hash]);
+    observer.observe(document.getElementById('root')!, { childList: true, subtree: true });
+    findTarget();
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [location.key, location.hash]);
 
   return null;
 }
-
-

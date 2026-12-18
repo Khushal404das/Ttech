@@ -43,7 +43,7 @@ export const ProjectVisual: React.FC<{ project: Project; className?: string; eag
     >
       <div className="absolute inset-0 opacity-20 [background-image:radial-gradient(circle_at_1px_1px,white_1px,transparent_0)] [background-size:22px_22px]" />
       <div className="relative flex flex-col items-center gap-3 px-6 text-center">
-        <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/25">
+        <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-(--bg-surface)/15 ring-1 ring-white/25">
           <Icon className="h-7 w-7 text-white" />
         </span>
         <span className="font-display text-lg font-extrabold text-white">{project.shortTitle}</span>

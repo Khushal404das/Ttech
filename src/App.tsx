@@ -25,11 +25,6 @@ const FaqPage = lazyWithRetry(() => import('./pages/FaqPage'));
 export default function App() {
   return (
     <Routes>
-      {/*
-        Layout wraps all pages. It renders <Navbar> once and never unmounts it,
-        so the blue indicator slides smoothly between nav links on every
-        page navigation instead of snapping on re-mount.
-      */}
       <Route element={<Layout />}>
         <Route path="/"         element={<HomePage />} />
         <Route path="/services" element={<ServicesPage />} />

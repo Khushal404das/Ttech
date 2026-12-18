@@ -43,17 +43,17 @@ export default function FaqPage() {
         }}
       />
 
-      <main className="flex-1 bg-[#F8FBFF] pt-24 pb-16">
+      <main className="flex-1 bg-(--bg-page) pt-24 pb-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <header className="text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#2563EB]">Frequently asked questions</p>
-            <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#0B1220] sm:text-5xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-(color:--text-link)">Frequently asked questions</p>
+            <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-(color:--text-heading) sm:text-5xl">
               Ttech SOLUTIONS FAQ
             </h1>
-            <p className="mx-auto mt-4 max-w-2xl text-base text-[#475569] sm:text-lg">
+            <p className="mx-auto mt-4 max-w-2xl text-base text-(color:--text-body) sm:text-lg">
               Straight answers about prices, timelines, payments, code ownership and how we work.
             </p>
-            <p className="mt-3 text-xs text-[#7B8AA3]">
+            <p className="mt-3 text-xs text-(color:--text-muted)">
               Last updated <time dateTime={FAQ_UPDATED}>{updatedLabel}</time>
             </p>
           </header>
@@ -64,7 +64,7 @@ export default function FaqPage() {
               <a
                 key={g.title}
                 href={`#${slugify(g.title)}`}
-                className="rounded-xl border border-[#DCE8F8] bg-white px-3.5 py-2 text-sm font-medium text-[#2563EB] no-underline hover:border-[#2563EB]"
+                className="rounded-xl border border-(--border-color) bg-(--bg-surface) px-3.5 py-2 text-sm font-medium text-(color:--text-link) no-underline hover:border-[#2563EB]"
               >
                 {g.title}
               </a>
@@ -73,19 +73,19 @@ export default function FaqPage() {
 
           {FAQ_GROUPS.map((group) => (
             <section key={group.title} id={slugify(group.title)} className="mt-12 scroll-mt-28">
-              <h2 className="font-display text-2xl font-extrabold text-[#0B1220]">{group.title}</h2>
+              <h2 className="font-display text-2xl font-extrabold text-(color:--text-heading)">{group.title}</h2>
               <div className="mt-4 space-y-3">
                 {group.items.map((f) => (
-                  <details key={f.q} className="group rounded-2xl border border-[#DCE8F8] bg-white p-5 open:shadow-sm" open>
+                  <details key={f.q} className="group rounded-2xl border border-(--border-color) bg-(--bg-surface) p-5 open:shadow-sm" open>
                     <summary className="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
-                      <h3 className="font-display text-base font-bold text-[#0B1220] sm:text-lg">{f.q}</h3>
-                      <ChevronDown className="h-5 w-5 shrink-0 text-[#2563EB] transition-transform group-open:rotate-180" />
+                      <h3 className="font-display text-base font-bold text-(color:--text-heading) sm:text-lg">{f.q}</h3>
+                      <ChevronDown className="h-5 w-5 shrink-0 text-(color:--text-link) transition-transform group-open:rotate-180" />
                     </summary>
-                    <p className="mt-3 text-sm leading-relaxed text-[#475569] sm:text-base">{f.a}</p>
+                    <p className="mt-3 text-sm leading-relaxed text-(color:--text-body) sm:text-base">{f.a}</p>
                     {f.link && (
                       <Link
                         to={f.link.href}
-                        className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[#2563EB] no-underline hover:underline"
+                        className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-(color:--text-link) no-underline hover:underline"
                       >
                         {f.link.label} <ArrowRight className="h-4 w-4" />
                       </Link>

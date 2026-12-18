@@ -31,7 +31,7 @@ const projectImages = (p: (typeof PROJECTS)[number]) => [
 
 /** Every page to pre-render and list in sitemap.xml */
 export const routes: Route[] = [
-  { path: '/', priority: 1.0, changefreq: 'weekly', images: [{ src: '/og-image.jpg', title: 'Ttech SOLUTIONS — websites, apps, SaaS and AI automation' }] },
+  { path: '/', priority: 1.0, changefreq: 'weekly', images: [{ src: '/og-image.jpg', title: 'Ttech Solutionz — websites, apps, SaaS and AI automation' }] },
   { path: '/services', priority: 0.9, changefreq: 'monthly' },
   {
     path: '/work',

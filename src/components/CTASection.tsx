@@ -33,7 +33,7 @@ export const CTASection: React.FC<CTASectionProps> = ({ onOpenConsultation, onOp
           {/* Badge */}
           <div className="mb-8 flex justify-center">
             <ShimmerBadge icon={<Sparkles className="w-3.5 h-3.5 text-[#60A5FA]" />}>
-              Sprint Availability: Booking Q4 2026
+              Start a conversation
             </ShimmerBadge>
           </div>
 
@@ -47,15 +47,14 @@ export const CTASection: React.FC<CTASectionProps> = ({ onOpenConsultation, onOp
           </h2>
 
           <p className="text-[#9AA3B8] text-base sm:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
-            Partner with Ttech SOLUTIONS to architect, engineer, and deploy your next digital product.
-            Schedule a free technical architecture consultation with zero obligations.
+            Talk through your project with a developer or use our estimator to explore the cost and timeline.
           </p>
 
           {/* Social proof strips */}
           <div className="flex flex-wrap items-center justify-center gap-4 mb-10">
             {[
               { icon: Clock, text: 'Free 30-min consultation' },
-              { icon: MessageSquare, text: 'Response within 2 hours' },
+              { icon: MessageSquare, text: 'Proposal within 24 hours' },
               { icon: Sparkles, text: 'No-commitment proposal' },
             ].map(({ icon: Icon, text }) => (
               <div key={text} className="flex items-center gap-2 text-sm text-[#9AA3B8]">
@@ -77,7 +76,7 @@ export const CTASection: React.FC<CTASectionProps> = ({ onOpenConsultation, onOp
 
             <MagneticButton
               onClick={onOpenEstimator}
-              className="group inline-flex items-center gap-2 rounded-2xl border border-white/20 bg-white/10 px-8 py-4 text-base font-semibold text-white hover:bg-white/15 hover:border-white/30 transition-all w-full sm:w-auto justify-center cursor-pointer"
+              className="group inline-flex items-center gap-2 rounded-2xl border border-white/20 bg-(--bg-surface)/10 px-8 py-4 text-base font-semibold text-white hover:bg-(--bg-surface)/15 hover:border-white/30 transition-all w-full sm:w-auto justify-center cursor-pointer"
             >
               Calculate Project Cost
             </MagneticButton>

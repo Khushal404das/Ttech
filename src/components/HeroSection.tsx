@@ -1,274 +1,248 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, useMotionTemplate, useMotionValue, useScroll, useSpring, useTransform } from 'motion/react';
-import { ArrowRight, CheckCircle2, Zap, Shield, Globe, Code2, Sparkles, Cpu } from 'lucide-react';
-import { MagneticButton } from './ui/MagneticButton';
-import { BookCallButton } from './BookCallButton';
-import { ShimmerBadge } from './ui/ShimmerBadge';
-import { SpotlightCard } from './ui/SpotlightCard';
-import { SkyCloudsBackground } from './SkyCloudsBackground';
+import { Link, useLocation } from 'react-router-dom';
+import { CupLight } from './InteractiveLogo';
+import { ArrowDown, ArrowUpRight, Play } from 'lucide-react';
+import { Modal } from './StudioUI';
 
-interface HeroSectionProps {
-  onOpenConsultation: () => void;
-  onOpenEstimator: () => void;
-  onExploreStack?: () => void;
-}
-
-const TYPEWRITER_WORDS = [
-  'Enterprise .NET Systems',
-  'SaaS Platforms',
-  'AI Automation & Agents',
-  'Full-Stack Web Apps',
-  'E-Commerce Engines',
-  'UI/UX Masterpieces',
+const slides = [
+  {
+    label: 'Software development agency',
+    lines: ['We build', 'digital products', 'that scale.'],
+    copy: 'We design and develop websites, mobile apps, SaaS platforms and AI solutions for businesses worldwide.',
+    image: 'ttech',
+    action: 'Start a project',
+    to: '/contact',
+  },
+  {
+    label: 'Web & app development',
+    lines: ['One product.', 'Every screen.', 'Built for you.'],
+    copy: 'From your first storefront to a full web platform, we build for the way customers browse, buy and come back.',
+    image: 'web',
+    action: 'Web services',
+    to: '/web-development-company-pakistan',
+  },
+  {
+    label: 'AI & automation',
+    lines: ['Give your team', 'more time', 'with AI.'],
+    copy: 'We connect the tools you already use to automate repetitive work, from handling inquiries to publishing content.',
+    image: 'ai',
+    action: 'AI solutions',
+    to: '/ai-automation-services',
+  },
 ];
 
-const FLOATING_BADGES = [
-  { icon: Code2, label: '.NET 9 Core Clean Architecture', x: '-left-4 sm:-left-16', y: 'top-20', delay: 0 },
-  { icon: Shield, label: 'HIPAA & OWASP Compliant', x: '-right-4 sm:-right-16', y: 'top-28', delay: 0.3 },
-  { icon: Sparkles, label: 'Gemini 2.5 Flash AI', x: '-left-4 sm:-left-20', y: 'bottom-32', delay: 0.6 },
-  { icon: Globe, label: '99.99% Edge Uptime', x: '-right-4 sm:-right-20', y: 'bottom-24', delay: 0.9 },
+const tech = [
+  ['react', 'React'],
+  ['nextdotjs', 'Next.js'],
+  ['nodedotjs', 'Node.js'],
+  ['python', 'Python'],
+  ['flutter', 'Flutter'],
+  ['docker', 'Docker'],
+  ['figma', 'Figma'],
+  ['dotnet', '.NET'],
 ];
 
-function useTypewriter(words: string[], speed = 80, pause = 1800) {
-  const [index, setIndex] = useState(0);
-  const [displayed, setDisplayed] = useState('');
-  const [deleting, setDeleting] = useState(false);
-
-  useEffect(() => {
-    const word = words[index % words.length];
-    let timeout: ReturnType<typeof setTimeout>;
-
-    if (!deleting && displayed === word) {
-      timeout = setTimeout(() => setDeleting(true), pause);
-    } else if (deleting && displayed === '') {
-      setDeleting(false);
-      setIndex((i) => (i + 1) % words.length);
-    } else if (deleting) {
-      timeout = setTimeout(() => setDisplayed((d) => d.slice(0, -1)), speed / 2);
-    } else {
-      timeout = setTimeout(() => setDisplayed(word.slice(0, displayed.length + 1)), speed);
-    }
-    return () => clearTimeout(timeout);
-  }, [displayed, deleting, index, words, speed, pause]);
-
-  return displayed;
-}
-
-export const HeroSection: React.FC<HeroSectionProps> = ({
-  onOpenConsultation,
-  onOpenEstimator,
-}) => {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const pointerX = useSpring(useMotionValue(50), { stiffness: 120, damping: 24 });
-  const pointerY = useSpring(useMotionValue(30), { stiffness: 120, damping: 24 });
-  const { scrollYProgress } = useScroll({ target: containerRef, offset: ['start start', 'end start'] });
-  const y = useTransform(scrollYProgress, [0, 1], ['0%', '20%']);
-  const opacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
-  const spotlight = useMotionTemplate`radial-gradient(640px circle at ${pointerX}% ${pointerY}%, rgba(96, 165, 250, 0.18), transparent 70%)`;
-  const word = useTypewriter(TYPEWRITER_WORDS);
-
-  // Scroll-linked parallax/fade only on desktop — on phones it fights with
-  // touch scrolling and looks like flicker.
-  const [isDesktop, setIsDesktop] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia('(min-width: 1024px) and (pointer: fine)');
-    const update = () => setIsDesktop(mq.matches);
-    update();
-    mq.addEventListener('change', update);
-    return () => mq.removeEventListener('change', update);
-  }, []);
-
-  const handlePointerMove = (event: React.PointerEvent<HTMLElement>) => {
-    if (event.pointerType === 'touch') return;
-    const bounds = event.currentTarget.getBoundingClientRect();
-    pointerX.set(((event.clientX - bounds.left) / bounds.width) * 100);
-    pointerY.set(((event.clientY - bounds.top) / bounds.height) * 100);
-  };
-
+function TechnologyStrip({ playing }: { playing: boolean }) {
   return (
-    <section
-      ref={containerRef}
-      className="relative overflow-hidden border-b border-[#DCE8F8] bg-[#F8FBFF] min-h-[100svh] flex items-center"
-      onPointerMove={handlePointerMove}
-      onPointerLeave={() => {
-        pointerX.set(50);
-        pointerY.set(30);
-      }}
-    >
-      {/* Animated Sky and Floating Clouds Background with Drifting Cloud Layers & Parallax */}
-      <SkyCloudsBackground />
-
-      <motion.div className="pointer-events-none absolute inset-0 z-0 hidden lg:block" style={{ background: spotlight }} aria-hidden="true" />
-      <motion.div
-        className="relative z-10 mx-auto w-full max-w-6xl px-4 text-center sm:px-6 lg:px-8 pt-28 pb-24 sm:pt-32"
-        style={isDesktop ? { y, opacity } : undefined}
-      >
-        {/* Shimmer badge pill (Magic UI / 21st.dev style) */}
-        <motion.div
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="mb-8 inline-block"
-        >
-          <ShimmerBadge icon={<Sparkles className="w-3.5 h-3.5 text-[#2563EB]" />}>
-            Think. Transform. Trust. · Ttech Solutions
-          </ShimmerBadge>
-        </motion.div>
-
-        {/* Main heading */}
-        <motion.h1
-          className="mx-auto max-w-5xl font-display text-[2.1rem] font-extrabold leading-[1.06] tracking-[-0.04em] text-[#0B1220] sm:text-6xl lg:text-7xl xl:text-8xl mb-6"
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.1, ease: 'easeOut' }}
-        >
-          We Build{' '}
-          {/* Reserve two lines so the typewriter never changes the hero's height (that was the "jumping") */}
-          <span className="relative flex min-h-[2.12em] items-center justify-center">
-            <span className="bg-gradient-to-r from-[#3B82F6] via-[#2563EB] to-[#1D4ED8] bg-clip-text text-transparent">
-              {word}
-              <motion.span
-                className="inline-block w-0.5 h-[0.85em] bg-[#2563EB] ml-1 align-middle"
-                animate={{ opacity: [1, 0, 1] }}
-                transition={{ duration: 0.8, repeat: Infinity }}
-              />
-            </span>
-          </span>
-          <span className="block text-[#0B1220]">That Scale.</span>
-        </motion.h1>
-
-        {/* Subtitle */}
-        <motion.p
-          className="mx-auto mt-6 max-w-2xl text-base leading-8 text-[#475569] sm:text-lg sm:leading-9"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.25 }}
-        >
-          From concept to cloud deployment, we engineer reliable enterprise software, custom SaaS platforms, and modern web applications with guaranteed sprint velocity.
-        </motion.p>
-
-        {/* Magnetic Interactive CTA Buttons (React Bits / 21st.dev style) */}
-        <motion.div
-          className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.35 }}
-        >
-          <BookCallButton className="w-full px-8 sm:w-auto" />
-
-          <MagneticButton
-            onClick={onOpenConsultation}
-            className="group inline-flex w-full items-center justify-center gap-2.5 rounded-2xl border border-[#DCE8F8] bg-white px-8 py-4 text-sm font-semibold text-[#0B1220] shadow-sm transition-all hover:border-[#2563EB] hover:bg-[#F1F7FF] sm:w-auto cursor-pointer"
-          >
-            <span>Start Your Project</span>
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </MagneticButton>
-        </motion.div>
-        <motion.p
-          className="mt-4 text-xs text-[#7B8AA3]"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.45 }}
-        >
-          Not sure about budget?{' '}
-          <button type="button" onClick={onOpenEstimator} className="cursor-pointer font-semibold text-[#2563EB] underline-offset-2 hover:underline">
-            Estimate your project cost
-          </button>
-        </motion.p>
-
-        {/* Live Delivery Signal Bar */}
-        <motion.div
-          className="mx-auto mt-12 hidden max-w-3xl items-center justify-between gap-6 rounded-2xl border border-[#DCE8F8] bg-white/90 px-5 py-4 text-left shadow-[0_16px_40px_rgba(37,99,235,.08)] backdrop-blur-md sm:flex"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.55 }}
-        >
-          <div className="flex items-center gap-3">
-            <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-[#EAF2FF] text-[#2563EB]">
-              <span className="absolute inset-1 animate-ping rounded-lg bg-[#93C5FD]/40" />
-              <Zap className="relative h-4 w-4" />
-            </span>
-            <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#7B8AA3]">Delivery Signal</p>
-              <p className="mt-0.5 text-sm font-bold text-[#0B1220]">2-Week Agile Sprints with Bi-Weekly Live Demos</p>
-            </div>
+    <section className="tt-stack" aria-label="Technologies we use">
+      <div className="tt-logo-track" data-playing={playing}>
+        {[0, 1].map(copy => (
+          <div className="tt-logos" key={copy} aria-hidden={copy === 1}>
+            {tech.map(([logo, label]) => (
+              <div key={logo} className={'tt-tech tt-' + logo}>
+                <img src={'/studio/tech/' + logo + '.svg'} width="33" height="33" alt={logo === 'dotnet' ? label : ''} />
+                <span>{label}</span>
+              </div>
+            ))}
           </div>
-          <div className="flex items-center gap-2 text-[11px] font-semibold text-[#2563EB] font-mono">
-            <span className="h-2 w-2 rounded-full bg-[#22C55E] animate-pulse" />
-            Discovery → Design → Deploy
-          </div>
-        </motion.div>
-
-        {/* Trust chips */}
-        <motion.div
-          className="mx-auto mt-10 flex flex-wrap items-center justify-center gap-3 max-w-3xl"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.7, delay: 0.5 }}
-        >
-          {[
-            'Strict zero hidden fees',
-            'Pixel-perfect Figma designs',
-            '100% Client IP transfer',
-            '30-Day post-launch warranty',
-          ].map((item) => (
-            <div
-              key={item}
-              className="flex items-center gap-1.5 text-xs font-medium text-[#475569] bg-white border border-[#DCE8F8] rounded-full px-3.5 py-1.5 shadow-xs hover:border-blue-300 transition-colors"
-            >
-              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#2563EB]" />
-              {item}
-            </div>
-          ))}
-        </motion.div>
-
-        {/* Floating Interactive 3D Badges */}
-        <div className="relative mt-20 hidden lg:block">
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none" style={{ height: '220px' }}>
-            {FLOATING_BADGES.map((badge, i) => {
-              const Icon = badge.icon;
-              return (
-                <motion.div
-                  key={badge.label}
-                  className={`absolute ${badge.x} ${badge.y} pointer-events-auto`}
-                  initial={{ opacity: 0, scale: 0.7 }}
-                  animate={{ opacity: 1, scale: 1, y: [0, -10, 0] }}
-                  transition={{
-                    opacity: { duration: 0.5, delay: 0.7 + badge.delay },
-                    scale: { duration: 0.5, delay: 0.7 + badge.delay },
-                    y: { duration: 4.5 + i * 0.5, repeat: Infinity, ease: 'easeInOut', delay: badge.delay },
-                  }}
-                  whileHover={{ scale: 1.08 }}
-                >
-                  <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/95 border border-[#DCE8F8] shadow-[0_10px_30px_rgba(37,99,235,.12)] backdrop-blur-sm transition-all hover:border-blue-400">
-                    <Icon className="w-4 h-4 text-[#2563EB]" />
-                    <span className="text-[11px] font-semibold text-[#0B1220] whitespace-nowrap">{badge.label}</span>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Scroll indicator */}
-        <motion.div
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden sm:flex flex-col items-center gap-2"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2, duration: 0.6 }}
-        >
-          <span className="text-[10px] uppercase font-mono tracking-widest text-[#7B8AA3]">Scroll to explore</span>
-          <motion.div
-            className="w-5 h-8 rounded-full border border-[#DCE8F8] bg-white flex items-start justify-center pt-1.5 shadow-xs"
-          >
-            <motion.div
-              className="w-1 h-2 rounded-full bg-[#2563EB]"
-              animate={{ y: [0, 12, 0] }}
-              transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
-            />
-          </motion.div>
-        </motion.div>
-      </motion.div>
+        ))}
+      </div>
     </section>
   );
-};
+}
+
+// A lightweight field of lights around the artwork, attracted to nearby pointers.
+function Sparks({ paused }: { paused: boolean }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const canvas = ref.current!;
+    const ctx = canvas.getContext('2d');
+    if (!ctx || paused) return;
+    const host = canvas.parentElement!;
+    const points = Array.from({ length: 95 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: Math.random() * 1.3 + 0.4,
+      speed: Math.random() * 0.018 + 0.004,
+    }));
+    let w = 0,
+      h = 0,
+      px = -500,
+      py = -500,
+      frame = 0,
+      last = 0;
+    const fit = () => {
+      const scale = Math.min(window.devicePixelRatio, 1.5);
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
+      canvas.width = Math.round(w * scale);
+      canvas.height = Math.round(h * scale);
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    };
+    const move = (e: PointerEvent) => {
+      const bounds = canvas.getBoundingClientRect();
+      px = e.clientX - bounds.left;
+      py = e.clientY - bounds.top;
+    };
+    const reset = () => {
+      px = py = -500;
+    };
+    function draw(time: number) {
+      frame = requestAnimationFrame(draw);
+      if (!ctx || time - last < 32) return;
+      last = time;
+      ctx.clearRect(0, 0, w, h);
+      const t = time / 1000;
+      for (const p of points) {
+        const x = p.x * w + 12 * Math.sin(t * 0.4 + p.y * 30);
+        const y = (1 - ((p.y + p.speed * t) % 1)) * h;
+        const reach = Math.max(0, 1 - Math.hypot(px - x, py - y) / 160);
+        ctx.globalAlpha =
+          (0.45 + 0.3 * Math.sin(2 * t + p.x * 40) + reach * 0.2) * Math.min(1, y / 80, (h - y) / 80);
+        ctx.fillStyle = reach ? '#94dfff' : '#358eff';
+        ctx.beginPath();
+        ctx.arc(x + (px - x) * reach * 0.42, y + (py - y) * reach * 0.42, p.r + reach * 1.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    const resize = new ResizeObserver(fit);
+    resize.observe(canvas);
+    const visible = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(frame);
+      if (entry.isIntersecting) frame = requestAnimationFrame(draw);
+    });
+    visible.observe(canvas);
+    host.addEventListener('pointermove', move);
+    host.addEventListener('pointerleave', reset);
+    return () => {
+      resize.disconnect();
+      visible.disconnect();
+      cancelAnimationFrame(frame);
+      host.removeEventListener('pointermove', move);
+      host.removeEventListener('pointerleave', reset);
+      ctx.clearRect(0, 0, w, h);
+    };
+  }, [paused]);
+  return <canvas className="tt-sparks" ref={ref} aria-hidden="true" />;
+}
+
+export function HeroSection() {
+  const [index, setIndex] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [visible, setVisible] = useState(true);
+  const [reel, setReel] = useState(false);
+  const section = useRef<HTMLElement>(null);
+  const slide = slides[index];
+  const location = useLocation();
+  useEffect(() => {
+    if (!location.hash) setIndex(0);
+  }, [location.key, location.hash]);
+  useEffect(() => {
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setPlaying(!motion.matches);
+    update();
+    motion.addEventListener('change', update);
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    observer.observe(section.current!);
+    return () => {
+      observer.disconnect();
+      motion.removeEventListener('change', update);
+    };
+  }, []);
+  useEffect(() => {
+    if (!playing || !visible || reel || focused) return;
+    const timer = setInterval(() => {
+      if (!document.hidden && !document.querySelector('dialog[open]'))
+        setIndex((n) => (n + 1) % slides.length);
+    }, 6000);
+    return () => clearInterval(timer);
+  }, [playing, visible, reel, focused, index]);
+  return (
+    <>
+      <section
+        ref={section}
+        className="tt-hero"
+        aria-label="Ttech highlights"
+        aria-roledescription="carousel"
+      >
+        <div className="tt-wrap tt-hero-content">
+          <div className="tt-hero-copy" aria-live={playing ? 'off' : 'polite'}>
+            <div key={index} className="tt-slide-copy">
+              <p className="tt-kicker">{slide.label}</p>
+              <h1>
+                {slide.lines[0]} <br />
+                {slide.lines[1]} <br />
+                <em>{slide.lines[2]}</em>
+              </h1>
+              <p className="tt-intro">{slide.copy}</p>
+            </div>
+            <div className="tt-actions" onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}>
+              <Link className="tt-btn" to={slide.to}>
+                {slide.action}
+                <ArrowUpRight size={21} />
+              </Link>
+              <button className="tt-watch" onClick={() => setReel(true)}>
+                <span>
+                  <Play size={16} fill="currentColor" />
+                </span>
+                Watch showreel
+              </button>
+            </div>
+          </div>
+          <div
+            className="tt-hero-art"
+            onFocus={(e) => setFocused(e.target.matches(':focus-visible'))}
+            onBlur={() => setFocused(false)}
+          >
+            {slides.map((s, i) => (
+              <img
+                alt=""
+                className={index === i ? 'current' : ''}
+                key={s.image}
+                fetchPriority={i === 0 ? 'high' : 'low'}
+                src={'/studio/' + s.image + '.webp'}
+              />
+            ))}
+            {index === 0 && <CupLight />}
+            <Sparks paused={!playing || reel} />
+          </div>
+          <div className="tt-hero-bottom">
+            <Link className="tt-scroll" to="/#services">
+              Scroll to explore <ArrowDown size={17} />
+            </Link>
+          </div>
+        </div>
+      </section>
+      <TechnologyStrip playing={playing} />
+      {reel && (
+        <Modal variant="reel" title="showreel" onDismiss={() => setReel(false)}>
+          <video
+            autoPlay
+            controls
+            playsInline
+            muted
+            aria-label="Ttech Solutionz project showreel"
+            src="/studio/showreel.mp4"
+          />
+          <div className="tt-reel-caption">
+            Ttech Solutionz{' '}
+            <Link to="/work">
+              Explore all projects <ArrowUpRight size={17} />
+            </Link>
+          </div>
+        </Modal>
+      )}
+    </>
+  );
+}

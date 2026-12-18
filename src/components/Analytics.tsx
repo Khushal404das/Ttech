@@ -14,12 +14,11 @@ export const Analytics: React.FC = () => {
   const measurementId = import.meta.env.VITE_GA_MEASUREMENT_ID || 'G-TODO_ANALYTICS_ID';
 
   const initGA = () => {
-    // Check cookie consent
-    const consent = localStorage.getItem('ttech_cookie_consent_status');
-    if (consent !== 'accepted') return;
-
-    if (!measurementId || measurementId === 'G-TODO_ANALYTICS_ID') {
-      // In development or when ID is placeholder, log notice
+    if (!measurementId || measurementId === 'G-TODO_ANALYTICS_ID') return;
+    try {
+      if (localStorage.getItem('ttech_cookie_consent_status') !== 'accepted') return;
+    } catch {
+      // Storage is blocked, so consent cannot be established.
       return;
     }
 

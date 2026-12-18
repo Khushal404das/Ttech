@@ -27,7 +27,7 @@ export default function WorkPage() {
       />
       <CTASection
         onOpenConsultation={handleOpenConsultation}
-        onOpenEstimator={() => navigate('/services')}
+        onOpenEstimator={() => navigate('/services#estimator')}
       />
       <Footer onOpenConsultation={handleOpenConsultation} />
     </main>

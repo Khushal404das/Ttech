@@ -24,8 +24,7 @@ import {
   Cpu,
   Code2,
 } from 'lucide-react';
-import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
-import { db } from '../lib/firebase';
+import { copyInquiry } from '../lib/inquiryCopy';
 import confetti from 'canvas-confetti';
 import type { AppSection, ChatMessage } from '../types';
 import { ShimmerBadge } from './ui/ShimmerBadge';
@@ -116,7 +115,7 @@ function renderInlineFormatting(text: string, isUser: boolean) {
           className={
             isUser
               ? 'text-white underline font-semibold hover:text-blue-100'
-              : 'text-[#2563EB] hover:text-[#1D4ED8] underline font-semibold inline-flex items-center gap-0.5'
+              : 'text-(color:--text-link) hover:text-(color:--text-link) underline font-semibold inline-flex items-center gap-0.5'
           }
         >
           {label}
@@ -129,7 +128,7 @@ function renderInlineFormatting(text: string, isUser: boolean) {
       return (
         <strong
           key={idx}
-          className={isUser ? 'font-bold text-white' : 'font-bold text-[#0B1220]'}
+          className={isUser ? 'font-bold text-white' : 'font-bold text-(color:--text-heading)'}
         >
           {part.slice(2, -2)}
         </strong>
@@ -143,7 +142,7 @@ function renderInlineFormatting(text: string, isUser: boolean) {
           key={idx}
           className={
             isUser
-              ? 'px-1 py-0.5 rounded bg-white/20 text-white font-mono text-[11px]'
+              ? 'px-1 py-0.5 rounded bg-(--bg-surface)/20 text-white font-mono text-[11px]'
               : 'px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200 font-mono text-[11px]'
           }
         >
@@ -302,7 +301,7 @@ function renderMessageContent(content: string, isUser: boolean) {
     <div className="space-y-2 text-xs leading-relaxed break-words [overflow-wrap:anywhere]">
       {blocks.map((block, idx) => {
         if (block.type === 'divider') {
-          return <hr key={idx} className={`my-2 border-t ${isUser ? 'border-white/30' : 'border-[#DCE8F8]'}`} />;
+          return <hr key={idx} className={`my-2 border-t ${isUser ? 'border-white/30' : 'border-(--border-color)'}`} />;
         }
 
         if (block.type === 'heading') {
@@ -310,7 +309,7 @@ function renderMessageContent(content: string, isUser: boolean) {
             <div
               key={idx}
               className={`font-bold text-xs sm:text-sm my-1.5 block ${
-                isUser ? 'text-white' : 'text-[#0B1220]'
+                isUser ? 'text-white' : 'text-(color:--text-heading)'
               }`}
             >
               {renderInlineFormatting(block.text || '', isUser)}
@@ -324,8 +323,8 @@ function renderMessageContent(content: string, isUser: boolean) {
               key={idx}
               className={`border-l-2 pl-2.5 py-1.5 my-1.5 text-xs rounded-r-lg ${
                 isUser
-                  ? 'border-white/60 bg-white/10 text-white/90'
-                  : 'border-[#2563EB] bg-[#EAF2FF] text-[#1E3A8A]'
+                  ? 'border-white/60 bg-(--bg-surface)/10 text-white/90'
+                  : 'border-[#2563EB] bg-(--accent-tint) text-(color:--text-link)'
               }`}
             >
               {renderInlineFormatting(block.text || '', isUser)}
@@ -340,7 +339,7 @@ function renderMessageContent(content: string, isUser: boolean) {
                 <li key={itemIdx} className="flex items-start gap-2">
                   <span
                     className={`shrink-0 font-bold text-xs mt-0.5 ${
-                      isUser ? 'text-blue-200' : 'text-[#2563EB]'
+                      isUser ? 'text-blue-200' : 'text-(color:--text-link)'
                     }`}
                   >
                     •
@@ -362,8 +361,8 @@ function renderMessageContent(content: string, isUser: boolean) {
                   <span
                     className={`shrink-0 text-[10px] font-mono font-bold px-1.5 py-0.5 rounded mt-0.5 ${
                       isUser
-                        ? 'bg-white/20 text-white'
-                        : 'bg-[#EAF2FF] text-[#2563EB] border border-blue-200'
+                        ? 'bg-(--bg-surface)/20 text-white'
+                        : 'bg-(--accent-tint) text-(color:--text-link) border border-blue-200'
                     }`}
                   >
                     {item.num || itemIdx + 1}
@@ -408,16 +407,15 @@ export const AIConsultantSection: React.FC<AIConsultantSectionProps> = ({
   const [leadSubmitting, setLeadSubmitting] = useState(false);
   const [leadSuccess, setLeadSuccess] = useState(false);
 
-  const messagesEndRef = useRef<HTMLDivElement>(null);
   const chatScrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  };
-
+  // Scroll just the transcript, never pull the whole page past an anchor.
   useEffect(() => {
-    scrollToBottom();
+    const transcript = chatScrollRef.current;
+    if (transcript && messages.length > 1) {
+      transcript.scrollTo({ top: transcript.scrollHeight, behavior: 'smooth' });
+    }
   }, [messages, isLoading]);
 
   const handleSendMessage = async (textToSend?: string) => {
@@ -551,24 +549,13 @@ Keep answers concise, clear, and structured with clean markdown bullet points. A
         return null;
       });
 
-      try {
-        if (db) {
-          await addDoc(collection(db, 'inquiries'), {
-            ...inquiryPayload,
-            status: 'new',
-            createdAt: serverTimestamp(),
-          });
-        }
-      } catch (firestoreErr) {
-        console.info('Firestore optional sync skipped:', firestoreErr);
+      if (!serverRes?.ok || !(await serverRes.json()).success) {
+        throw new Error('Server did not confirm the callback request.');
       }
-
-      if (serverRes && !serverRes.ok) {
-        throw new Error('Server returned an error processing your inquiry.');
-      }
+      void copyInquiry(inquiryPayload);
 
       try {
-        confetti({
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) confetti({
           particleCount: 50,
           spread: 60,
           origin: { y: 0.8 },
@@ -593,7 +580,7 @@ Keep answers concise, clear, and structured with clean markdown bullet points. A
   return (
     <section
       id="ai-consultant"
-      className="py-24 bg-gradient-to-b from-[#F8FAFC] via-[#F1F6FE] to-white relative overflow-hidden border-t border-[#E2E8F0]"
+      className="py-24 bg-gradient-to-b from-[#F8FAFC] via-[#F1F6FE] to-(--bg-surface) relative overflow-hidden border-t border-[#E2E8F0]"
     >
       {/* Subtle Background Glows */}
       <div className="absolute top-1/4 -left-48 w-96 h-96 bg-blue-400/10 rounded-full blur-3xl pointer-events-none" />
@@ -605,17 +592,17 @@ Keep answers concise, clear, and structured with clean markdown bullet points. A
           <div className="flex justify-center mb-4">
             <ShimmerBadge>🤖 Real-Time Technical Advisor</ShimmerBadge>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0B1220] tracking-tight font-display">
-            Ask Our <span className="text-[#2563EB]">AI Solutions Architect</span>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-(color:--text-heading) tracking-tight font-display">
+            Ask Our <span className="text-(color:--text-link)">AI Solutions Architect</span>
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-[#475569] leading-relaxed">
+          <p className="mt-4 text-base sm:text-lg text-(color:--text-body) leading-relaxed">
             Real-time conversational intelligence powered by <strong>Google Gemini AI</strong>. Ask any question about enterprise architecture, <strong>.NET Core 9</strong>, <strong>React 19</strong>, sprint timelines, or milestone costs.
           </p>
         </div>
 
         {/* Quick Topic Starter Chips */}
         <div className="mb-8">
-          <p className="text-xs font-mono font-bold text-[#7B8AA3] uppercase tracking-wider text-center mb-3">
+          <p className="text-xs font-mono font-bold text-(color:--text-muted) uppercase tracking-wider text-center mb-3">
             Quick conversation starters:
           </p>
           <div className="flex flex-wrap items-center justify-center gap-2 max-w-4xl mx-auto">
@@ -626,11 +613,11 @@ Keep answers concise, clear, and structured with clean markdown bullet points. A
                   key={idx}
                   onClick={() => handleSendMessage(item.prompt)}
                   disabled={isLoading}
-                  className="group px-3.5 py-2 rounded-xl bg-white border border-[#DCE8F8] hover:border-[#2563EB] hover:bg-[#EAF2FF] text-xs font-semibold text-[#1E293B] hover:text-[#2563EB] transition-all shadow-xs flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="group px-3.5 py-2 rounded-xl bg-(--bg-surface) border border-(--border-color) hover:border-[#2563EB] hover:bg-(--accent-tint) text-xs font-semibold text-[#1E293B] hover:text-(color:--text-link) transition-all shadow-xs flex items-center gap-2 cursor-pointer disabled:opacity-50"
                 >
-                  <Icon className="w-3.5 h-3.5 text-[#2563EB] group-hover:scale-110 transition-transform" />
+                  <Icon className="w-3.5 h-3.5 text-(color:--text-link) group-hover:scale-110 transition-transform" />
                   <span>{item.label}</span>
-                  <ArrowRight className="w-3 h-3 text-[#7B8AA3] group-hover:text-[#2563EB] group-hover:translate-x-0.5 transition-all" />
+                  <ArrowRight className="w-3 h-3 text-(color:--text-muted) group-hover:text-(color:--text-link) group-hover:translate-x-0.5 transition-all" />
                 </button>
               );
             })}
@@ -640,9 +627,9 @@ Keep answers concise, clear, and structured with clean markdown bullet points. A
         {/* Main Interactive Studio Grid (Chat Window + Architecture Panel) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* LEFT: Live Embedded Chat Terminal (7 cols) */}
-          <div className="lg:col-span-7 bg-white rounded-3xl border border-[#DCE8F8] shadow-xl shadow-blue-950/5 overflow-hidden flex flex-col h-[min(620px,80svh)] lg:h-[620px]">
+          <div className="lg:col-span-7 bg-(--bg-surface) rounded-3xl border border-(--border-color) shadow-xl shadow-blue-950/5 overflow-hidden flex flex-col h-[min(620px,80svh)] lg:h-[620px]">
             {/* Chat Terminal Header */}
-            <div className="px-5 py-4 bg-[#F8FBFF] border-b border-[#DCE8F8] flex items-center justify-between">
+            <div className="px-5 py-4 bg-(--bg-page) border-b border-(--border-color) flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="relative w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-blue-500/25">
                   <Bot className="w-5 h-5" />
@@ -650,10 +637,10 @@ Keep answers concise, clear, and structured with clean markdown bullet points. A
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h3 className="text-sm font-bold text-[#0B1220] font-display">
+                    <h3 className="text-sm font-bold text-(color:--text-heading) font-display">
                       Ttech AI Technical Advisor
                     </h3>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-[#EAF2FF] border border-blue-200 text-[#2563EB] font-bold uppercase">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-(--accent-tint) border border-blue-200 text-(color:--text-link) font-bold uppercase">
                       Live
                     </span>
                   </div>
@@ -668,7 +655,7 @@ Keep answers concise, clear, and structured with clean markdown bullet points. A
                 <button
                   onClick={handleResetChat}
                   title="Clear conversation"
-                  className="px-2.5 py-1.5 rounded-lg border border-[#DCE8F8] bg-white hover:bg-[#F1F7FF] text-[#475569] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                  className="px-2.5 py-1.5 rounded-lg border border-(--border-color) bg-(--bg-surface) hover:bg-(--bg-tint) text-(color:--text-body) text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span className="hidden sm:inline">Reset</span>
@@ -679,7 +666,7 @@ Keep answers concise, clear, and structured with clean markdown bullet points. A
             {/* Chat Messages Container */}
             <div
               ref={chatScrollRef}
-              className="flex-1 overflow-y-auto p-5 space-y-4 bg-[#F8FBFF]/60 overscroll-contain"
+              className="flex-1 overflow-y-auto p-5 space-y-4 bg-(--bg-page)/60 overscroll-contain"
               data-lenis-prevent="true"
               onWheel={(e) => e.stopPropagation()}
             >
@@ -691,7 +678,7 @@ Keep answers concise, clear, and structured with clean markdown bullet points. A
                     className={`flex gap-3 ${isUser ? 'justify-end' : 'justify-start'}`}
                   >
                     {!isUser && (
-                      <div className="w-8 h-8 rounded-xl bg-[#EAF2FF] border border-blue-200 flex items-center justify-center shrink-0 mt-0.5 text-[#2563EB]">
+                      <div className="w-8 h-8 rounded-xl bg-(--accent-tint) border border-blue-200 flex items-center justify-center shrink-0 mt-0.5 text-(color:--text-link)">
                         <Bot className="w-4 h-4" />
                       </div>
                     )}
@@ -700,17 +687,17 @@ Keep answers concise, clear, and structured with clean markdown bullet points. A
                       className={`max-w-[85%] rounded-2xl p-4 text-xs leading-relaxed transition-all shadow-xs ${
                         isUser
                           ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-tr-xs shadow-blue-500/20'
-                          : 'bg-white border border-[#DCE8F8] text-[#334155] rounded-tl-xs'
+                          : 'bg-(--bg-surface) border border-(--border-color) text-(color:--text-body) rounded-tl-xs'
                       }`}
                     >
                       {renderMessageContent(msg.content, isUser)}
 
                       {/* Model Actions: Copy and Transfer */}
                       {!isUser && (
-                        <div className="mt-3 pt-2.5 border-t border-[#EAF2FF] flex items-center justify-between text-[11px] text-[#7B8AA3]">
+                        <div className="mt-3 pt-2.5 border-t border-(--accent-tint) flex items-center justify-between text-[11px] text-(color:--text-muted)">
                           <button
                             onClick={() => handleCopy(msg.id, msg.content)}
-                            className="flex items-center gap-1.5 hover:text-[#2563EB] transition-colors cursor-pointer"
+                            className="flex items-center gap-1.5 hover:text-(color:--text-link) transition-colors cursor-pointer"
                             title="Copy response"
                           >
                             {copiedId === msg.id ? (
@@ -729,7 +716,7 @@ Keep answers concise, clear, and structured with clean markdown bullet points. A
                           {msg.id !== 'welcome-embedded' && (
                             <button
                               onClick={handleTransferToMainForm}
-                              className="flex items-center gap-1 text-[#2563EB] hover:text-[#1D4ED8] font-bold cursor-pointer"
+                              className="flex items-center gap-1 text-(color:--text-link) hover:text-(color:--text-link) font-bold cursor-pointer"
                             >
                               <span>Use in Project Inquiry</span>
                               <ArrowRight className="w-3 h-3" />
@@ -750,11 +737,11 @@ Keep answers concise, clear, and structured with clean markdown bullet points. A
 
               {isLoading && (
                 <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-xl bg-[#EAF2FF] border border-blue-200 flex items-center justify-center shrink-0 text-[#2563EB]">
+                  <div className="w-8 h-8 rounded-xl bg-(--accent-tint) border border-blue-200 flex items-center justify-center shrink-0 text-(color:--text-link)">
                     <Bot className="w-4 h-4" />
                   </div>
-                  <div className="bg-white border border-[#DCE8F8] rounded-2xl rounded-tl-xs px-4 py-3 text-xs text-[#2563EB] flex items-center gap-2 shadow-xs">
-                    <Loader2 className="w-4 h-4 animate-spin text-[#2563EB]" />
+                  <div className="bg-(--bg-surface) border border-(--border-color) rounded-2xl rounded-tl-xs px-4 py-3 text-xs text-(color:--text-link) flex items-center gap-2 shadow-xs">
+                    <Loader2 className="w-4 h-4 animate-spin text-(color:--text-link)" />
                     <span>Analyzing architecture &amp; formulating advice...</span>
                   </div>
                 </div>
@@ -768,18 +755,17 @@ Keep answers concise, clear, and structured with clean markdown bullet points. A
                   </div>
                   <button
                     onClick={() => handleSendMessage()}
-                    className="text-xs text-[#2563EB] font-semibold underline shrink-0 cursor-pointer"
+                    className="text-xs text-(color:--text-link) font-semibold underline shrink-0 cursor-pointer"
                   >
                     Retry
                   </button>
                 </div>
               )}
 
-              <div ref={messagesEndRef} />
             </div>
 
             {/* Chat Input Footer */}
-            <div className="p-4 bg-white border-t border-[#DCE8F8]">
+            <div className="p-4 bg-(--bg-surface) border-t border-(--border-color)">
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
@@ -794,7 +780,7 @@ Keep answers concise, clear, and structured with clean markdown bullet points. A
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
                     placeholder="Ask anything: pricing, .NET 9 architecture, database design, or sprint planning..."
-                    className="w-full bg-[#F8FBFF] border border-[#DCE8F8] rounded-xl pl-4 pr-10 py-3 text-xs text-[#0B1220] placeholder-slate-400 focus:outline-none focus:border-[#2563EB] focus:bg-white focus:ring-2 focus:ring-blue-100 transition-all"
+                    className="w-full bg-(--bg-page) border border-(--border-color) rounded-xl pl-4 pr-10 py-3 text-xs text-(color:--text-heading) placeholder-slate-400 focus:outline-none focus:border-[#2563EB] focus:bg-(--bg-surface) focus:ring-2 focus:ring-blue-100 transition-all"
                   />
                 </div>
                 <button
@@ -806,11 +792,11 @@ Keep answers concise, clear, and structured with clean markdown bullet points. A
                   <Send className="w-4 h-4" />
                 </button>
               </form>
-              <div className="mt-2 flex items-center justify-between text-[11px] text-[#7B8AA3] px-1">
+              <div className="mt-2 flex items-center justify-between text-[11px] text-(color:--text-muted) px-1">
                 <span>Real-time conversational AI backed by enterprise engineering benchmarks</span>
                 <button
                   onClick={handleTransferToMainForm}
-                  className="text-[#2563EB] hover:underline font-semibold cursor-pointer"
+                  className="text-(color:--text-link) hover:underline font-semibold cursor-pointer"
                 >
                   Ready for full scope proposal? →
                 </button>
@@ -821,13 +807,13 @@ Keep answers concise, clear, and structured with clean markdown bullet points. A
           {/* RIGHT: Guarantees & Express Callback Panel (5 cols) */}
           <div className="lg:col-span-5 space-y-6">
             {/* Top Switcher Tabs */}
-            <div className="bg-white rounded-3xl border border-[#DCE8F8] p-2 shadow-md shadow-blue-950/5 flex gap-1.5">
+            <div className="bg-(--bg-surface) rounded-3xl border border-(--border-color) p-2 shadow-md shadow-blue-950/5 flex gap-1.5">
               <button
                 onClick={() => setActiveSideTab('architecture')}
                 className={`flex-1 py-2.5 rounded-2xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-2 ${
                   activeSideTab === 'architecture'
                     ? 'bg-[#2563EB] text-white shadow-sm'
-                    : 'text-[#475569] hover:text-[#0B1220] hover:bg-[#F8FBFF]'
+                    : 'text-(color:--text-body) hover:text-(color:--text-heading) hover:bg-(--bg-page)'
                 }`}
               >
                 <Layers className="w-4 h-4" />
@@ -838,7 +824,7 @@ Keep answers concise, clear, and structured with clean markdown bullet points. A
                 className={`flex-1 py-2.5 rounded-2xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-2 ${
                   activeSideTab === 'callback'
                     ? 'bg-[#2563EB] text-white shadow-sm'
-                    : 'text-[#475569] hover:text-[#0B1220] hover:bg-[#F8FBFF]'
+                    : 'text-(color:--text-body) hover:text-(color:--text-heading) hover:bg-(--bg-page)'
                 }`}
               >
                 <PhoneCall className="w-4 h-4 text-emerald-500" />
@@ -848,44 +834,44 @@ Keep answers concise, clear, and structured with clean markdown bullet points. A
 
             {/* TAB CONTENT 1: Architectural Guarantees */}
             {activeSideTab === 'architecture' && (
-              <div className="bg-white rounded-3xl border border-[#DCE8F8] p-6 shadow-xl shadow-blue-950/5 space-y-5">
-                <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#2563EB] uppercase">
+              <div className="bg-(--bg-surface) rounded-3xl border border-(--border-color) p-6 shadow-xl shadow-blue-950/5 space-y-5">
+                <div className="flex items-center gap-2 text-xs font-mono font-bold text-(color:--text-link) uppercase">
                   <Terminal className="w-4 h-4" />
                   <span>Engineering Guarantees</span>
                 </div>
 
                 <div className="space-y-4">
-                  <div className="p-3.5 rounded-2xl bg-[#F8FBFF] border border-[#DCE8F8] flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-xl bg-blue-100 text-[#2563EB] flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="p-3.5 rounded-2xl bg-(--bg-page) border border-(--border-color) flex items-start gap-3">
+                    <div className="w-8 h-8 rounded-xl bg-blue-100 text-(color:--text-link) flex items-center justify-center shrink-0 mt-0.5">
                       <Code2 className="w-4 h-4" />
                     </div>
                     <div>
-                      <h4 className="text-xs font-bold text-[#0B1220]">.NET Core 9 Clean Architecture</h4>
-                      <p className="text-[11px] text-[#475569] mt-0.5 leading-relaxed">
+                      <h4 className="text-xs font-bold text-(color:--text-heading)">.NET Core 9 Clean Architecture</h4>
+                      <p className="text-[11px] text-(color:--text-body) mt-0.5 leading-relaxed">
                         Domain-Driven Design (DDD), MediatR CQRS, and EF Core PostgreSQL for billion-request scalability.
                       </p>
                     </div>
                   </div>
 
-                  <div className="p-3.5 rounded-2xl bg-[#F8FBFF] border border-[#DCE8F8] flex items-start gap-3">
+                  <div className="p-3.5 rounded-2xl bg-(--bg-page) border border-(--border-color) flex items-start gap-3">
                     <div className="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0 mt-0.5">
                       <Clock className="w-4 h-4" />
                     </div>
                     <div>
-                      <h4 className="text-xs font-bold text-[#0B1220]">Two-Week Agile Sprint Cadence</h4>
-                      <p className="text-[11px] text-[#475569] mt-0.5 leading-relaxed">
+                      <h4 className="text-xs font-bold text-(color:--text-heading)">Two-Week Agile Sprint Cadence</h4>
+                      <p className="text-[11px] text-(color:--text-body) mt-0.5 leading-relaxed">
                         Live staging demos and video updates every alternate Friday. Zero black-box development.
                       </p>
                     </div>
                   </div>
 
-                  <div className="p-3.5 rounded-2xl bg-[#F8FBFF] border border-[#DCE8F8] flex items-start gap-3">
+                  <div className="p-3.5 rounded-2xl bg-(--bg-page) border border-(--border-color) flex items-start gap-3">
                     <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
                       <ShieldCheck className="w-4 h-4" />
                     </div>
                     <div>
-                      <h4 className="text-xs font-bold text-[#0B1220]">100% IP &amp; 30-Day Warranty</h4>
-                      <p className="text-[11px] text-[#475569] mt-0.5 leading-relaxed">
+                      <h4 className="text-xs font-bold text-(color:--text-heading)">100% IP &amp; 30-Day Warranty</h4>
+                      <p className="text-[11px] text-(color:--text-body) mt-0.5 leading-relaxed">
                         You own all Git repositories and cloud schemas. Backed by an automatic 30-day post-launch warranty.
                       </p>
                     </div>
@@ -919,32 +905,32 @@ Keep answers concise, clear, and structured with clean markdown bullet points. A
 
             {/* TAB CONTENT 2: Fast Callback Form */}
             {activeSideTab === 'callback' && (
-              <div className="bg-white rounded-3xl border border-[#DCE8F8] p-6 shadow-xl shadow-blue-950/5">
+              <div className="bg-(--bg-surface) rounded-3xl border border-(--border-color) p-6 shadow-xl shadow-blue-950/5">
                 <div className="mb-4">
                   <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-semibold mb-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                     <span>20-Second Architect Callback</span>
                   </div>
-                  <h4 className="text-sm font-bold text-[#0B1220]">
+                  <h4 className="text-sm font-bold text-(color:--text-heading)">
                     Direct connection with our senior engineering team
                   </h4>
-                  <p className="text-xs text-[#475569] mt-1">
+                  <p className="text-xs text-(color:--text-body) mt-1">
                     Leave your contact info and our lead software architect will respond within 2 hours.
                   </p>
                 </div>
 
                 {leadSuccess ? (
-                  <div className="p-6 bg-[#F8FBFF] border border-emerald-200 rounded-2xl text-center space-y-3">
+                  <div className="p-6 bg-(--bg-page) border border-emerald-200 rounded-2xl text-center space-y-3">
                     <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
                       <CheckCircle2 className="w-5 h-5" />
                     </div>
-                    <h5 className="text-xs font-bold text-[#0B1220]">Callback Scheduled!</h5>
-                    <p className="text-xs text-[#475569]">
+                    <h5 className="text-xs font-bold text-(color:--text-heading)">Callback Scheduled!</h5>
+                    <p className="text-xs text-(color:--text-body)">
                       Our lead architect will contact you shortly to review your specifications.
                     </p>
                     <button
                       onClick={() => setLeadSuccess(false)}
-                      className="text-xs font-bold text-[#2563EB] underline cursor-pointer"
+                      className="text-xs font-bold text-(color:--text-link) underline cursor-pointer"
                     >
                       Submit Another Request
                     </button>
@@ -952,8 +938,8 @@ Keep answers concise, clear, and structured with clean markdown bullet points. A
                 ) : (
                   <form onSubmit={handleQuickLeadSubmit} className="space-y-3">
                     <div>
-                      <label className="block text-[#334155] text-[11px] font-semibold mb-1">
-                        Your Name <span className="text-[#2563EB]">*</span>
+                      <label className="block text-(color:--text-body) text-[11px] font-semibold mb-1">
+                        Your Name <span className="text-(color:--text-link)">*</span>
                       </label>
                       <input
                         type="text"
@@ -961,13 +947,13 @@ Keep answers concise, clear, and structured with clean markdown bullet points. A
                         value={leadName}
                         onChange={(e) => setLeadName(e.target.value)}
                         placeholder="e.g., Alex Mercer"
-                        className="w-full px-3.5 py-2.5 bg-[#F8FBFF] border border-[#DCE8F8] rounded-xl text-xs text-[#0B1220] focus:outline-none focus:border-[#2563EB] focus:bg-white focus:ring-2 focus:ring-blue-100 transition-all"
+                        className="w-full px-3.5 py-2.5 bg-(--bg-page) border border-(--border-color) rounded-xl text-xs text-(color:--text-heading) focus:outline-none focus:border-[#2563EB] focus:bg-(--bg-surface) focus:ring-2 focus:ring-blue-100 transition-all"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[#334155] text-[11px] font-semibold mb-1">
-                        Email or WhatsApp Number <span className="text-[#2563EB]">*</span>
+                      <label className="block text-(color:--text-body) text-[11px] font-semibold mb-1">
+                        Email or WhatsApp Number <span className="text-(color:--text-link)">*</span>
                       </label>
                       <input
                         type="text"
@@ -975,18 +961,18 @@ Keep answers concise, clear, and structured with clean markdown bullet points. A
                         value={leadContact}
                         onChange={(e) => setLeadContact(e.target.value)}
                         placeholder="e.g., alex@company.com or +92 348 9763998"
-                        className="w-full px-3.5 py-2.5 bg-[#F8FBFF] border border-[#DCE8F8] rounded-xl text-xs text-[#0B1220] focus:outline-none focus:border-[#2563EB] focus:bg-white focus:ring-2 focus:ring-blue-100 transition-all"
+                        className="w-full px-3.5 py-2.5 bg-(--bg-page) border border-(--border-color) rounded-xl text-xs text-(color:--text-heading) focus:outline-none focus:border-[#2563EB] focus:bg-(--bg-surface) focus:ring-2 focus:ring-blue-100 transition-all"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[#334155] text-[11px] font-semibold mb-1">
+                      <label className="block text-(color:--text-body) text-[11px] font-semibold mb-1">
                         Project Focus Area
                       </label>
                       <select
                         value={leadService}
                         onChange={(e) => setLeadService(e.target.value)}
-                        className="w-full px-3.5 py-2.5 bg-[#F8FBFF] border border-[#DCE8F8] rounded-xl text-xs text-[#0B1220] focus:outline-none focus:border-[#2563EB] focus:bg-white focus:ring-2 focus:ring-blue-100 transition-all cursor-pointer"
+                        className="w-full px-3.5 py-2.5 bg-(--bg-page) border border-(--border-color) rounded-xl text-xs text-(color:--text-heading) focus:outline-none focus:border-[#2563EB] focus:bg-(--bg-surface) focus:ring-2 focus:ring-blue-100 transition-all cursor-pointer"
                       >
                         <option value="SaaS & Custom Web Application">SaaS &amp; Custom Web Application</option>
                         <option value=".NET Core 9 Enterprise Backend">.NET Core 9 Enterprise Backend</option>
@@ -997,7 +983,7 @@ Keep answers concise, clear, and structured with clean markdown bullet points. A
                     </div>
 
                     <div>
-                      <label className="block text-[#334155] text-[11px] font-semibold mb-1">
+                      <label className="block text-(color:--text-body) text-[11px] font-semibold mb-1">
                         Brief Note (Optional)
                       </label>
                       <textarea
@@ -1005,7 +991,7 @@ Keep answers concise, clear, and structured with clean markdown bullet points. A
                         value={leadNotes}
                         onChange={(e) => setLeadNotes(e.target.value)}
                         placeholder="Target launch date, key features, or budget range..."
-                        className="w-full px-3.5 py-2.5 bg-[#F8FBFF] border border-[#DCE8F8] rounded-xl text-xs text-[#0B1220] focus:outline-none focus:border-[#2563EB] focus:bg-white focus:ring-2 focus:ring-blue-100 transition-all resize-none"
+                        className="w-full px-3.5 py-2.5 bg-(--bg-page) border border-(--border-color) rounded-xl text-xs text-(color:--text-heading) focus:outline-none focus:border-[#2563EB] focus:bg-(--bg-surface) focus:ring-2 focus:ring-blue-100 transition-all resize-none"
                       />
                     </div>
 

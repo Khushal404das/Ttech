@@ -25,17 +25,17 @@ const stats: Stat[] = [
 
 export const StatsSection: React.FC = () => {
   return (
-    <section className="relative py-24 overflow-hidden border-t border-[#DCE8F8] bg-[#F8FBFF]">
+    <section className="relative py-24 overflow-hidden border-t border-(--border-color) bg-(--bg-page)">
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="mb-3 inline-block">
             <ShimmerBadge>Engineering Excellence</ShimmerBadge>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-display text-[#0B1220] tracking-tight mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-display text-(color:--text-heading) tracking-tight mb-4">
             Built for Extreme Speed &amp; Complete Transparency
           </h2>
-          <p className="text-sm sm:text-base text-[#475569] leading-relaxed">
+          <p className="text-sm sm:text-base text-(color:--text-body) leading-relaxed">
             Every software product we deliver is backed by production SLAs, high-concurrency benchmarks, and full intellectual property ownership.
           </p>
         </div>
@@ -56,7 +56,7 @@ export const StatsSection: React.FC = () => {
                 className="p-6 text-center group flex flex-col justify-between"
               >
                 <div className="flex items-center justify-center mb-3">
-                  <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-[#2563EB] group-hover:scale-110 transition-transform">
+                  <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-(color:--text-link) group-hover:scale-110 transition-transform">
                     <Icon className="w-5 h-5" />
                   </div>
                 </div>
@@ -69,8 +69,8 @@ export const StatsSection: React.FC = () => {
                     duration={1600 + i * 200}
                   />
                 </div>
-                <div className="text-sm font-bold text-[#0B1220] mb-1">{stat.label}</div>
-                <div className="text-xs text-[#7B8AA3]">{stat.sublabel}</div>
+                <div className="text-sm font-bold text-(color:--text-heading) mb-1">{stat.label}</div>
+                <div className="text-xs text-(color:--text-muted)">{stat.sublabel}</div>
               </SpotlightCard>
             );
           })}

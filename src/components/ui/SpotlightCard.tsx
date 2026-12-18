@@ -41,7 +41,7 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className={`relative group rounded-2xl bg-white border border-[#DCE8F8] transition-all duration-300 shadow-[0_10px_30px_rgba(37,99,235,0.06)] hover:shadow-[0_16px_40px_rgba(37,99,235,0.12)] overflow-hidden ${className}`}
+      className={`relative group rounded-2xl bg-(--bg-surface) border border-(--border-color) transition-all duration-300 shadow-[0_10px_30px_rgba(37,99,235,0.06)] hover:shadow-[0_16px_40px_rgba(37,99,235,0.12)] overflow-hidden ${className}`}
       {...props}
     >
       {/* Animated Dynamic Border Highlight */}

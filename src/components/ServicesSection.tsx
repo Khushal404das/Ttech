@@ -169,13 +169,13 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
   const getIcon = (name: string) => {
     switch (name) {
       case 'Code2':
-        return <Code2 className="w-6 h-6 text-[#2563EB]" />;
+        return <Code2 className="w-6 h-6 text-(color:--text-link)" />;
       case 'Layers':
         return <Layers className="w-6 h-6 text-blue-400" />;
       case 'Globe':
         return <Globe className="w-6 h-6 text-teal-400" />;
       case 'Server':
-        return <Server className="w-6 h-6 text-[#2563EB]" />;
+        return <Server className="w-6 h-6 text-(color:--text-link)" />;
       case 'Bot':
         return <Bot className="w-6 h-6 text-amber-400" />;
       case 'Palette':
@@ -183,33 +183,33 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
       case 'ShoppingCart':
         return <ShoppingCart className="w-6 h-6 text-emerald-400" />;
       default:
-        return <Code2 className="w-6 h-6 text-[#2563EB]" />;
+        return <Code2 className="w-6 h-6 text-(color:--text-link)" />;
     }
   };
 
   return (
-    <section id="services" className="py-24 relative bg-[#F8FBFF] border-t border-[#DCE8F8]">
+    <section id="services" className="py-24 relative bg-(--bg-page) border-t border-(--border-color)">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
           className="text-center max-w-3xl mx-auto mb-16"
-          initial={{ opacity: 0, y: 24 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.65, ease: 'easeOut' }}
         >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EAF2FF] border border-[#2563EB]/30 text-[#2563EB] text-xs font-semibold mb-3">
-            <Sparkles className="w-3.5 h-3.5 text-[#2563EB]" />
-            <span>Our Core Agency Capabilities</span>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-(--accent-tint) border border-[#2563EB]/30 text-(color:--text-link) text-xs font-semibold mb-3">
+            <Sparkles className="w-3.5 h-3.5 text-(color:--text-link)" />
+            <span>Our services</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-[#0B1220] tracking-tight font-display mb-4">
-            Transforming Complex Ideas Into{' '}
+          <h1 className="text-3xl sm:text-5xl font-extrabold text-(color:--text-heading) tracking-tight font-display mb-4">
+            Design and development for{' '}
             <span className="bg-gradient-to-r from-[#3B82F6] to-[#1D4ED8] bg-clip-text text-transparent">
-              Intelligent Software
+              your business
             </span>
-          </h2>
-          <p className="text-[#475569] text-base sm:text-lg">
-            Directly from our agency blueprint: We cover the entire digital lifecycle from initial UI/UX wireframes to full-stack enterprise .NET architecture and cloud deployment.
+          </h1>
+          <p className="text-(color:--text-body) text-base sm:text-lg">
+            See what each service includes and get a cost estimate for the features you need.
           </p>
         </motion.div>
 
@@ -217,8 +217,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
           {services.map((service, index) => (
             <motion.div
-              key={service.id}
-              initial={{ opacity: 0, y: 24 }}
+              key={service.id} id={service.id}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.12 }}
               transition={{ duration: 0.5, delay: Math.min(index * 0.06, 0.3), ease: 'easeOut' }}
@@ -227,19 +227,19 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                 <div>
                   {/* Header: Icon & Badge */}
                   <div className="flex items-center justify-between mb-5">
-                    <div className="p-3 rounded-2xl bg-[#EAF2FF] border border-blue-200 text-[#2563EB] group-hover:scale-110 group-hover:bg-[#2563EB] group-hover:text-white transition-all shadow-xs">
+                    <div className="p-3 rounded-2xl bg-(--accent-tint) border border-blue-200 text-(color:--text-link) group-hover:scale-110 group-hover:bg-[#2563EB] group-hover:text-white transition-all shadow-xs">
                       {getIcon(service.iconName)}
                     </div>
-                    <span className="text-[11px] font-mono font-semibold px-2.5 py-1 rounded-full bg-[#F1F7FF] text-[#2563EB] border border-[#DCE8F8]">
+                    <span className="text-[11px] font-mono font-semibold px-2.5 py-1 rounded-full bg-(--bg-tint) text-(color:--text-link) border border-(--border-color)">
                       {service.highlightBadge}
                     </span>
                   </div>
 
                   {/* Title & Tagline */}
-                  <h3 className="text-xl font-bold text-[#0B1220] font-display mb-2 group-hover:text-[#2563EB] transition-colors">
+                  <h3 className="text-xl font-bold text-(color:--text-heading) font-display mb-2 group-hover:text-(color:--text-link) transition-colors">
                     {service.title}
                   </h3>
-                  <p className="text-[#475569] text-sm leading-relaxed mb-4">
+                  <p className="text-(color:--text-body) text-sm leading-relaxed mb-4">
                     {service.tagline}
                   </p>
 
@@ -248,13 +248,13 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                     {service.technologies.slice(0, 4).map((tech, i) => (
                       <span
                         key={i}
-                        className="text-[11px] px-2.5 py-1 rounded-lg bg-[#F8FBFF] text-[#475569] border border-[#DCE8F8] font-mono font-medium hover:border-blue-300 hover:text-[#2563EB] transition-colors"
+                        className="text-[11px] px-2.5 py-1 rounded-lg bg-(--bg-page) text-(color:--text-body) border border-(--border-color) font-mono font-medium hover:border-blue-300 hover:text-(color:--text-link) transition-colors"
                       >
                         {tech}
                       </span>
                     ))}
                     {service.technologies.length > 4 && (
-                      <span className="text-[11px] px-2.5 py-1 rounded-lg bg-[#EAF2FF] text-[#2563EB] font-mono font-bold">
+                      <span className="text-[11px] px-2.5 py-1 rounded-lg bg-(--accent-tint) text-(color:--text-link) font-mono font-bold">
                         +{service.technologies.length - 4} more
                       </span>
                     )}
@@ -262,10 +262,10 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                 </div>
 
                 {/* Bottom Card Actions */}
-                <div className="pt-4 border-t border-[#DCE8F8] flex items-center justify-between gap-2">
+                <div className="pt-4 border-t border-(--border-color) flex items-center justify-between gap-2">
                   <button
                     onClick={() => setSelectedService(service)}
-                    className="text-xs font-bold text-[#2563EB] hover:text-[#1D4ED8] flex items-center gap-1.5 cursor-pointer transition-colors"
+                    className="text-xs font-bold text-(color:--text-link) hover:text-(color:--text-link) flex items-center gap-1.5 cursor-pointer transition-colors"
                   >
                     <span>View Deliverables</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -273,7 +273,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
 
                   <button
                     onClick={() => onSelectServiceForQuote(service.title)}
-                    className="px-3.5 py-1.5 rounded-xl bg-[#F1F7FF] hover:bg-[#2563EB] hover:text-white text-[#2563EB] text-xs font-semibold border border-blue-200 transition-all cursor-pointer shadow-xs"
+                    className="px-3.5 py-1.5 rounded-xl bg-(--bg-tint) hover:bg-[#2563EB] hover:text-white text-(color:--text-link) text-xs font-semibold border border-blue-200 transition-all cursor-pointer shadow-xs"
                   >
                     Get Estimate
                   </button>
@@ -284,20 +284,20 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
         </div>
 
         {/* Banner Slogan Callout */}
-        <div className="p-8 sm:p-10 rounded-3xl bg-gradient-to-b from-[#F1F7FF] to-white border border-[#DCE8F8] text-center relative overflow-hidden shadow-[0_10px_30px_rgba(37,99,235,0.08)]">
+        <div className="p-8 sm:p-10 rounded-3xl bg-gradient-to-b from-(--bg-tint) to-(--bg-surface) border border-(--border-color) text-center relative overflow-hidden shadow-[0_10px_30px_rgba(37,99,235,0.08)]">
           {/* Subtle blue ambient glow */}
           <div
             className="absolute -top-20 left-1/2 -translate-x-1/2 w-96 h-40 bg-[#2563EB]/10 blur-3xl pointer-events-none rounded-full"
             aria-hidden="true"
           />
           <div className="max-w-2xl mx-auto relative z-10">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EAF2FF] border border-[#DCE8F8] text-[#2563EB] text-xs font-semibold mb-4">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-(--accent-tint) border border-(--border-color) text-(color:--text-link) text-xs font-semibold mb-4">
               <span>Next-Gen Engineering</span>
             </div>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0B1220] font-display mb-3 tracking-tight">
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-(color:--text-heading) font-display mb-3 tracking-tight">
               &quot;Your Idea. Our Technology.&quot;
             </h3>
-            <p className="text-[#475569] text-sm sm:text-base mb-6 leading-relaxed">
+            <p className="text-(color:--text-body) text-sm sm:text-base mb-6 leading-relaxed">
               Powerful, resilient websites and software systems engineered to grow your enterprise with modern, fast, secure, and scalable architectures.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3">
@@ -309,7 +309,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
               </button>
               <button
                 onClick={() => onSelectServiceForQuote('Full Stack Development')}
-                className="px-6 py-3 rounded-2xl bg-white hover:bg-[#F1F7FF] text-[#0B1220] hover:text-[#2563EB] font-semibold text-sm border border-[#DCE8F8] transition-all cursor-pointer shadow-sm"
+                className="px-6 py-3 rounded-2xl bg-(--bg-surface) hover:bg-(--bg-tint) text-(color:--text-heading) hover:text-(color:--text-link) font-semibold text-sm border border-(--border-color) transition-all cursor-pointer shadow-sm"
               >
                 Estimate Full Stack Project
               </button>
@@ -321,9 +321,9 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
       {/* Deliverables & Detail Modal */}
       <AnimatePresence>
       {selectedService && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-white/80  animate-in fade-in duration-200">
+        <div data-lenis-prevent className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-(--bg-surface)/80  animate-in fade-in duration-200">
           <motion.div
-            className="max-w-xl w-full bg-white border border-[#2563EB]/30 rounded-3xl p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto"
+            className="max-w-xl w-full bg-(--bg-surface) border border-[#2563EB]/30 rounded-3xl p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto"
             initial={{ opacity: 0, scale: 0.96, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
@@ -331,42 +331,42 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
           >
             <button
               onClick={() => setSelectedService(null)}
-              className="absolute top-5 right-5 p-2 rounded-xl bg-[#F1F7FF] text-[#7B8AA3] hover:text-[#0B1220] hover:bg-[#EAF2FF] cursor-pointer"
+              className="absolute top-5 right-5 p-2 rounded-xl bg-(--bg-tint) text-(color:--text-muted) hover:text-(color:--text-heading) hover:bg-(--accent-tint) cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
 
             <div className="flex items-center gap-3 mb-4">
-              <div className="p-3 rounded-2xl bg-[#EAF2FF] border border-[#2563EB]/30">
+              <div className="p-3 rounded-2xl bg-(--accent-tint) border border-[#2563EB]/30">
                 {getIcon(selectedService.iconName)}
               </div>
               <div>
-                <span className="text-xs font-mono text-[#2563EB] uppercase tracking-wider">
+                <span className="text-xs font-mono text-(color:--text-link) uppercase tracking-wider">
                   {selectedService.highlightBadge}
                 </span>
-                <h3 className="text-2xl font-bold text-[#0B1220] font-display">
+                <h3 className="text-2xl font-bold text-(color:--text-heading) font-display">
                   {selectedService.title}
                 </h3>
               </div>
             </div>
 
-            <p className="text-[#475569] text-sm leading-relaxed mb-6">
+            <p className="text-(color:--text-body) text-sm leading-relaxed mb-6">
               {selectedService.description}
             </p>
 
             {/* Timeline & SLA */}
-            <div className="grid grid-cols-2 gap-3 mb-6 p-4 rounded-2xl bg-white/70 border border-[#DCE8F8]">
+            <div className="grid grid-cols-2 gap-3 mb-6 p-4 rounded-2xl bg-(--bg-surface)/70 border border-(--border-color)">
               <div className="flex items-center gap-2.5">
-                <Clock className="w-4 h-4 text-[#2563EB]" />
+                <Clock className="w-4 h-4 text-(color:--text-link)" />
                 <div>
-                  <div className="text-[11px] text-[#7B8AA3]">Typical Sprint Timeline</div>
-                  <div className="text-xs font-bold text-[#0B1220]">{selectedService.timeline}</div>
+                  <div className="text-[11px] text-(color:--text-muted)">Typical Sprint Timeline</div>
+                  <div className="text-xs font-bold text-(color:--text-heading)">{selectedService.timeline}</div>
                 </div>
               </div>
               <div className="flex items-center gap-2.5">
                 <Shield className="w-4 h-4 text-emerald-400" />
                 <div>
-                  <div className="text-[11px] text-[#7B8AA3]">Quality Standard</div>
+                  <div className="text-[11px] text-(color:--text-muted)">Quality Standard</div>
                   <div className="text-xs font-bold text-emerald-400">Clean Code Guarantee</div>
                 </div>
               </div>
@@ -374,13 +374,13 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
 
             {/* Deliverables List */}
             <div className="mb-6">
-              <h4 className="text-xs font-semibold text-[#475569] uppercase tracking-wider mb-3">
+              <h4 className="text-xs font-semibold text-(color:--text-body) uppercase tracking-wider mb-3">
                 Key Production Deliverables:
               </h4>
               <ul className="space-y-2.5">
                 {selectedService.deliverables.map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-2.5 text-xs text-[#475569]">
-                    <CheckCircle2 className="w-4 h-4 text-[#2563EB] shrink-0 mt-0.5" />
+                  <li key={idx} className="flex items-start gap-2.5 text-xs text-(color:--text-body)">
+                    <CheckCircle2 className="w-4 h-4 text-(color:--text-link) shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -389,14 +389,14 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
 
             {/* Tech Stack List */}
             <div className="mb-8">
-              <h4 className="text-xs font-semibold text-[#475569] uppercase tracking-wider mb-2.5">
+              <h4 className="text-xs font-semibold text-(color:--text-body) uppercase tracking-wider mb-2.5">
                 Core Stack Applied:
               </h4>
               <div className="flex flex-wrap gap-1.5">
                 {selectedService.technologies.map((t, idx) => (
                   <span
                     key={idx}
-                    className="px-2.5 py-1 rounded-lg bg-[#F1F7FF] text-[#2563EB] text-xs font-mono border border-[#60A5FA]"
+                    className="px-2.5 py-1 rounded-lg bg-(--bg-tint) text-(color:--text-link) text-xs font-mono border border-[#60A5FA]"
                   >
                     {t}
                   </span>
@@ -405,10 +405,10 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
             </div>
 
             {/* Modal Actions */}
-            <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#DCE8F8]">
+            <div className="flex items-center justify-end gap-3 pt-4 border-t border-(--border-color)">
               <button
                 onClick={() => setSelectedService(null)}
-                className="px-4 py-2.5 rounded-xl bg-[#F1F7FF] hover:bg-[#EAF2FF] text-[#475569] text-xs font-semibold cursor-pointer"
+                className="px-4 py-2.5 rounded-xl bg-(--bg-tint) hover:bg-(--accent-tint) text-(color:--text-body) text-xs font-semibold cursor-pointer"
               >
                 Close
               </button>
@@ -418,7 +418,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                   setSelectedService(null);
                   onSelectServiceForQuote(sTitle);
                 }}
-                className="px-5 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#3B82F6] text-[#0B1220] text-xs font-bold shadow-md shadow-[#2563EB]/20 cursor-pointer flex items-center gap-1.5"
+                className="px-5 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#3B82F6] text-white text-xs font-bold shadow-md shadow-[#2563EB]/20 cursor-pointer flex items-center gap-1.5"
               >
                 <span>Calculate Cost For This</span>
                 <ArrowRight className="w-3.5 h-3.5" />

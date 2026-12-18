@@ -2,7 +2,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 
 export const SITE_URL = 'https://ttechsolutionz.dev';
-const SITE_NAME = 'Ttech SOLUTIONS';
+const SITE_NAME = 'Ttech Solutionz';
 const DEFAULT_OG_IMAGE = '/og-image.jpg';
 
 interface SEOProps {
@@ -23,8 +23,8 @@ interface SEOProps {
  * time, so crawlers and link previews see them without running JavaScript.
  */
 export const SEO: React.FC<SEOProps> = ({
-  title = 'Ttech SOLUTIONS | Software, SAAS, Web & UI/UX Development Agency',
-  description = 'Ttech SOLUTIONS - Think. Transform. Trust. Modern, fast, secure custom software, web applications, SaaS, .NET enterprise solutions, UI/UX designs, and AI automation.',
+  title = 'Ttech Solutionz | Software, SAAS, Web & UI/UX Development Agency',
+  description = 'Ttech Solutionz - Think. Transform. Trust. Modern, fast, secure custom software, web applications, SaaS, .NET enterprise solutions, UI/UX designs, and AI automation.',
   canonical,
   ogImage = DEFAULT_OG_IMAGE,
   ogImageAlt,

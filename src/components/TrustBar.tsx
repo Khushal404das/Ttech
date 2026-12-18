@@ -15,7 +15,7 @@ const proofPoints = [
 export const TrustBar: React.FC<TrustBarProps> = ({ onOpenConsultation }) => (
   <section className="relative z-20 -mt-5 px-4 sm:px-6 lg:px-8 pb-8">
     <motion.div
-      className="max-w-6xl mx-auto rounded-[2rem] border border-[#DCE8F8] bg-white/80 p-3 shadow-2xl shadow-[#2563EB]/10 "
+      className="max-w-6xl mx-auto rounded-[2rem] border border-(--border-color) bg-(--bg-surface)/80 p-3 shadow-2xl shadow-[#2563EB]/10 "
       initial={{ opacity: 0, y: 22 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.5 }}
@@ -23,11 +23,11 @@ export const TrustBar: React.FC<TrustBarProps> = ({ onOpenConsultation }) => (
     >
       <div className="grid gap-3 lg:grid-cols-[1.2fr_1fr_1fr_1fr_auto] items-center">
         <div className="rounded-2xl bg-gradient-to-br from-[#3B82F6]/15 to-blue-600/10 px-5 py-4">
-          <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.18em] text-[#2563EB]">
+          <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.18em] text-(color:--text-link)">
             <CheckCircle2 className="h-3.5 w-3.5" />
             Built for momentum
           </div>
-          <p className="mt-2 text-sm font-semibold text-[#0B1220]">From first sketch to production without the handoff drama.</p>
+          <p className="mt-2 text-sm font-semibold text-(color:--text-heading)">From first sketch to production without the handoff drama.</p>
         </div>
         {proofPoints.map((point, index) => {
           const Icon = point.icon;
@@ -40,9 +40,9 @@ export const TrustBar: React.FC<TrustBarProps> = ({ onOpenConsultation }) => (
               viewport={{ once: true }}
               transition={{ delay: 0.12 + index * 0.08, duration: 0.4 }}
             >
-              <Icon className="h-4 w-4 text-[#2563EB]" />
-              <div className="mt-2 font-display text-xl font-bold text-[#0B1220]">{point.value}</div>
-              <div className="text-[11px] text-[#7B8AA3]">{point.label}</div>
+              <Icon className="h-4 w-4 text-(color:--text-link)" />
+              <div className="mt-2 font-display text-xl font-bold text-(color:--text-heading)">{point.value}</div>
+              <div className="text-[11px] text-(color:--text-muted)">{point.label}</div>
             </motion.div>
           );
         })}

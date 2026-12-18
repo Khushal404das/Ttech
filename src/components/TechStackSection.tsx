@@ -37,7 +37,7 @@ export const TechStackSection: React.FC<TechStackSectionProps> = ({
         'Pixel-perfect, 60fps responsive interfaces engineered for lightning-quick interaction times, SEO score of 98+, and dynamic user experiences.',
       techs: ['React 19', 'Next.js', 'Tailwind CSS', 'TypeScript', 'Motion', 'Vite'],
       badge: 'Client Interface',
-      iconColor: 'text-[#2563EB]',
+      iconColor: 'text-(color:--text-link)',
     },
     {
       level: 2,
@@ -57,7 +57,7 @@ export const TechStackSection: React.FC<TechStackSectionProps> = ({
         'The powerhouse core preferred by our lead architects: ultra-high concurrency, memory-efficient garbage collection, strong type safety, and maintainable domain-driven design.',
       techs: ['C# 13', '.NET 9', 'Minimal APIs', 'MediatR CQRS', 'FluentValidation', 'SignalR'],
       badge: 'Core Engine (Recommended)',
-      iconColor: 'text-[#2563EB]',
+      iconColor: 'text-(color:--text-link)',
     },
     {
       level: 4,
@@ -82,24 +82,24 @@ export const TechStackSection: React.FC<TechStackSectionProps> = ({
   ];
 
   return (
-    <section id="dotnet-stack" className="py-24 relative bg-[#F8FBFF] border-t border-[#DCE8F8]">
+    <section id="dotnet-stack" className="py-24 relative bg-(--bg-page) border-t border-(--border-color)">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-950/60 border border-purple-500/30 text-[#2563EB] text-xs font-semibold mb-3">
-            <Cpu className="w-3.5 h-3.5 text-[#2563EB]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-950/60 border border-purple-500/30 text-(color:--text-link) text-xs font-semibold mb-3">
+            <Cpu className="w-3.5 h-3.5 text-(color:--text-link)" />
             <span>Enterprise-Grade Technology Stacks</span>
           </div>
           <div className="mb-3 inline-block">
             <ShimmerBadge>Enterprise Engineering</ShimmerBadge>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-[#0B1220] tracking-tight font-display mb-4">
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-(color:--text-heading) tracking-tight font-display mb-4">
             Mastering Modern Stacks with{' '}
             <span className="bg-gradient-to-r from-[#3B82F6] to-[#1D4ED8] bg-clip-text text-transparent">
               .NET Core &amp; React
             </span>
           </h2>
-          <p className="text-[#475569] text-base sm:text-lg">
+          <p className="text-(color:--text-body) text-base sm:text-lg">
             Whether your enterprise requires rock-solid <strong>.NET / C#</strong> backends, ultra-fast <strong>React</strong> frontends, or full-stack integrations, Ttech SOLUTIONS delivers clean, scalable code.
           </p>
         </div>
@@ -120,8 +120,8 @@ export const TechStackSection: React.FC<TechStackSectionProps> = ({
                 onClick={() => setActiveTab(tab.id as any)}
                 className={`flex items-center gap-2 px-4.5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   isActive
-                    ? 'bg-[#EAF2FF] text-[#2563EB] border-2 border-[#2563EB] shadow-md shadow-blue-500/15'
-                    : 'bg-white text-[#7B8AA3] hover:text-[#0B1220] hover:bg-[#F8FBFF] border border-[#DCE8F8]'
+                    ? 'bg-(--accent-tint) text-(color:--text-link) border-2 border-[#2563EB] shadow-md shadow-blue-500/15'
+                    : 'bg-(--bg-surface) text-(color:--text-muted) hover:text-(color:--text-heading) hover:bg-(--bg-page) border border-(--border-color)'
                 }`}
               >
                 <Icon className="w-4 h-4" />
@@ -133,16 +133,16 @@ export const TechStackSection: React.FC<TechStackSectionProps> = ({
 
         {/* Active Tab Highlight Box */}
         {activeTab === 'dotnet' && (
-          <div className="rounded-3xl p-6 sm:p-10 bg-gradient-to-b from-[#F1F7FF] to-white border border-[#DCE8F8] mb-16 shadow-[0_10px_30px_rgba(37,99,235,0.08)]">
+          <div className="rounded-3xl p-6 sm:p-10 bg-gradient-to-b from-(--bg-tint) to-(--bg-surface) border border-(--border-color) mb-16 shadow-[0_10px_30px_rgba(37,99,235,0.08)]">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
               <div>
-                <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#2563EB] bg-[#EAF2FF] px-3 py-1 rounded-full border border-[#DCE8F8]">
+                <span className="text-xs font-mono font-bold uppercase tracking-wider text-(color:--text-link) bg-(--accent-tint) px-3 py-1 rounded-full border border-(--border-color)">
                   Primary Enterprise Focus
                 </span>
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0B1220] font-display mt-3 mb-4">
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-(color:--text-heading) font-display mt-3 mb-4">
                   Why .NET Core is the Gold Standard for Scalable Systems
                 </h3>
-                <p className="text-[#475569] text-sm leading-relaxed mb-6">
+                <p className="text-(color:--text-body) text-sm leading-relaxed mb-6">
                   At Ttech SOLUTIONS, we build backends with Microsoft .NET 9 and C# for maximum throughput, bulletproof memory management, and enterprise-grade security. Perfect for financial engines, healthcare portals, SaaS backbones, and high-load APIs.
                 </p>
 
@@ -153,12 +153,12 @@ export const TechStackSection: React.FC<TechStackSectionProps> = ({
                     { title: 'Entity Framework Core 9', desc: 'Type-safe SQL queries with optimized LINQ' },
                     { title: 'Real-time SignalR Hubs', desc: 'Sub-50ms live WebSockets for instant data sync' },
                   ].map((feat, i) => (
-                    <div key={i} className="p-3 rounded-xl bg-white border border-[#DCE8F8]">
-                      <div className="text-xs font-bold text-[#0B1220] flex items-center gap-1.5">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#2563EB]" />
+                    <div key={i} className="p-3 rounded-xl bg-(--bg-surface) border border-(--border-color)">
+                      <div className="text-xs font-bold text-(color:--text-heading) flex items-center gap-1.5">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-(color:--text-link)" />
                         <span>{feat.title}</span>
                       </div>
-                      <div className="text-[11px] text-[#7B8AA3] mt-1">{feat.desc}</div>
+                      <div className="text-[11px] text-(color:--text-muted) mt-1">{feat.desc}</div>
                     </div>
                   ))}
                 </div>
@@ -210,22 +210,22 @@ app.Run();`}
         )}
 
         {activeTab === 'frontend' && (
-          <div className="rounded-3xl p-6 sm:p-10 bg-gradient-to-b from-[#F1F7FF] to-white border border-[#DCE8F8] mb-16 shadow-[0_10px_30px_rgba(37,99,235,0.08)]">
+          <div className="rounded-3xl p-6 sm:p-10 bg-gradient-to-b from-(--bg-tint) to-(--bg-surface) border border-(--border-color) mb-16 shadow-[0_10px_30px_rgba(37,99,235,0.08)]">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
               <div>
-                <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#2563EB] bg-[#EAF2FF] px-3 py-1 rounded-full border border-[#DCE8F8]">
+                <span className="text-xs font-mono font-bold uppercase tracking-wider text-(color:--text-link) bg-(--accent-tint) px-3 py-1 rounded-full border border-(--border-color)">
                   Modern High-Velocity UI
                 </span>
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0B1220] font-display mt-3 mb-4">
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-(color:--text-heading) font-display mt-3 mb-4">
                   React 19, Next.js &amp; Fluid Tailwind Interfaces
                 </h3>
-                <p className="text-[#475569] text-sm leading-relaxed mb-6">
+                <p className="text-(color:--text-body) text-sm leading-relaxed mb-6">
                   We create user interfaces that feel alive. Fluid micro-interactions, strict zero-layout-shift (CLS), server-side rendering for instant SEO indexation, and seamless integration with your backend APIs.
                 </p>
 
                 <div className="flex flex-wrap gap-2 mb-6">
                   {['React 19', 'Next.js App Router', 'TypeScript', 'Tailwind CSS v4', 'TanStack Query', 'Motion / Framer', 'Figma to Code'].map((item, idx) => (
-                    <span key={idx} className="px-3 py-1.5 rounded-xl bg-white border border-[#DCE8F8] text-[#2563EB] text-xs font-mono shadow-sm">
+                    <span key={idx} className="px-3 py-1.5 rounded-xl bg-(--bg-surface) border border-(--border-color) text-(color:--text-link) text-xs font-mono shadow-sm">
                       {item}
                     </span>
                   ))}
@@ -240,18 +240,18 @@ app.Run();`}
                 </button>
               </div>
 
-              <div className="p-6 rounded-2xl bg-white border border-[#DCE8F8] space-y-3 shadow-sm">
-                <div className="flex items-center justify-between p-3 rounded-xl bg-[#F8FBFF] border border-[#DCE8F8]">
-                  <span className="text-xs text-[#475569]">Lighthouse Performance</span>
+              <div className="p-6 rounded-2xl bg-(--bg-surface) border border-(--border-color) space-y-3 shadow-sm">
+                <div className="flex items-center justify-between p-3 rounded-xl bg-(--bg-page) border border-(--border-color)">
+                  <span className="text-xs text-(color:--text-body)">Lighthouse Performance</span>
                   <span className="text-xs font-mono font-bold text-emerald-600">99 / 100</span>
                 </div>
-                <div className="flex items-center justify-between p-3 rounded-xl bg-[#F8FBFF] border border-[#DCE8F8]">
-                  <span className="text-xs text-[#475569]">First Contentful Paint (FCP)</span>
-                  <span className="text-xs font-mono font-bold text-[#2563EB]">0.4s</span>
+                <div className="flex items-center justify-between p-3 rounded-xl bg-(--bg-page) border border-(--border-color)">
+                  <span className="text-xs text-(color:--text-body)">First Contentful Paint (FCP)</span>
+                  <span className="text-xs font-mono font-bold text-(color:--text-link)">0.4s</span>
                 </div>
-                <div className="flex items-center justify-between p-3 rounded-xl bg-[#F8FBFF] border border-[#DCE8F8]">
-                  <span className="text-xs text-[#475569]">Mobile Responsive Score</span>
-                  <span className="text-xs font-mono font-bold text-[#2563EB]">100% Fluid</span>
+                <div className="flex items-center justify-between p-3 rounded-xl bg-(--bg-page) border border-(--border-color)">
+                  <span className="text-xs text-(color:--text-body)">Mobile Responsive Score</span>
+                  <span className="text-xs font-mono font-bold text-(color:--text-link)">100% Fluid</span>
                 </div>
               </div>
             </div>
@@ -259,45 +259,45 @@ app.Run();`}
         )}
 
         {activeTab === 'backends' && (
-          <div className="rounded-3xl p-6 sm:p-10 bg-gradient-to-b from-[#F1F7FF] to-white border border-[#DCE8F8] mb-16 shadow-[0_10px_30px_rgba(37,99,235,0.08)]">
-            <h3 className="text-2xl font-bold text-[#0B1220] font-display mb-4">
+          <div className="rounded-3xl p-6 sm:p-10 bg-gradient-to-b from-(--bg-tint) to-(--bg-surface) border border-(--border-color) mb-16 shadow-[0_10px_30px_rgba(37,99,235,0.08)]">
+            <h3 className="text-2xl font-bold text-(color:--text-heading) font-display mb-4">
               Flexible Polyglot Backend Options: Node.js, Python &amp; PHP
             </h3>
-            <p className="text-[#475569] text-sm mb-6 max-w-2xl">
+            <p className="text-(color:--text-body) text-sm mb-6 max-w-2xl">
               While .NET is our flagship choice for enterprise scalability, our software engineering team also delivers specialized microservices in Node.js, Python (AI pipelines), and PHP/Laravel (e-commerce).
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="p-4 rounded-2xl bg-white border border-[#DCE8F8] shadow-sm">
-                <div className="text-base font-bold text-[#0B1220] mb-1">Node.js &amp; Express</div>
-                <div className="text-xs text-[#7B8AA3] mb-3">Event-driven, asynchronous APIs, WebSockets &amp; real-time messaging services.</div>
-                <div className="text-[11px] font-mono text-[#2563EB]">TypeScript · Express · Fastify</div>
+              <div className="p-4 rounded-2xl bg-(--bg-surface) border border-(--border-color) shadow-sm">
+                <div className="text-base font-bold text-(color:--text-heading) mb-1">Node.js &amp; Express</div>
+                <div className="text-xs text-(color:--text-muted) mb-3">Event-driven, asynchronous APIs, WebSockets &amp; real-time messaging services.</div>
+                <div className="text-[11px] font-mono text-(color:--text-link)">TypeScript · Express · Fastify</div>
               </div>
-              <div className="p-4 rounded-2xl bg-white border border-[#DCE8F8] shadow-sm">
-                <div className="text-base font-bold text-[#0B1220] mb-1">Python &amp; FastAPI</div>
-                <div className="text-xs text-[#7B8AA3] mb-3">AI automation, machine learning models, Gemini API pipelines &amp; data scraping.</div>
+              <div className="p-4 rounded-2xl bg-(--bg-surface) border border-(--border-color) shadow-sm">
+                <div className="text-base font-bold text-(color:--text-heading) mb-1">Python &amp; FastAPI</div>
+                <div className="text-xs text-(color:--text-muted) mb-3">AI automation, machine learning models, Gemini API pipelines &amp; data scraping.</div>
                 <div className="text-[11px] font-mono text-amber-600">FastAPI · LangChain · Pandas</div>
               </div>
-              <div className="p-4 rounded-2xl bg-white border border-[#DCE8F8] shadow-sm">
-                <div className="text-base font-bold text-[#0B1220] mb-1">PHP &amp; Laravel</div>
-                <div className="text-xs text-[#7B8AA3] mb-3">Rapid business portals, custom CMS platforms &amp; legacy system modernizations.</div>
-                <div className="text-[11px] font-mono text-[#2563EB]">Laravel 11 · Eloquent · Blade</div>
+              <div className="p-4 rounded-2xl bg-(--bg-surface) border border-(--border-color) shadow-sm">
+                <div className="text-base font-bold text-(color:--text-heading) mb-1">PHP &amp; Laravel</div>
+                <div className="text-xs text-(color:--text-muted) mb-3">Rapid business portals, custom CMS platforms &amp; legacy system modernizations.</div>
+                <div className="text-[11px] font-mono text-(color:--text-link)">Laravel 11 · Eloquent · Blade</div>
               </div>
             </div>
           </div>
         )}
 
         {activeTab === 'cloud-db' && (
-          <div className="rounded-3xl p-6 sm:p-10 bg-gradient-to-b from-[#F1F7FF] to-white border border-[#DCE8F8] mb-16 shadow-[0_10px_30px_rgba(37,99,235,0.08)]">
-            <h3 className="text-2xl font-bold text-[#0B1220] font-display mb-4">
+          <div className="rounded-3xl p-6 sm:p-10 bg-gradient-to-b from-(--bg-tint) to-(--bg-surface) border border-(--border-color) mb-16 shadow-[0_10px_30px_rgba(37,99,235,0.08)]">
+            <h3 className="text-2xl font-bold text-(color:--text-heading) font-display mb-4">
               Enterprise Databases &amp; Cloud Infrastructure
             </h3>
-            <p className="text-[#475569] text-sm mb-6 max-w-2xl">
+            <p className="text-(color:--text-body) text-sm mb-6 max-w-2xl">
               Zero data loss, sub-second query performance, and continuous integration. We host primarily on Microsoft Azure &amp; AWS with automated Docker containers.
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
               {['Microsoft Azure', 'Microsoft SQL Server', 'PostgreSQL', 'Docker Containers', 'Redis In-Memory', 'MongoDB', 'Firebase Firestore', 'GitHub Actions CI/CD'].map((item, idx) => (
-                <div key={idx} className="p-3.5 rounded-xl bg-white border border-[#DCE8F8] text-center shadow-sm">
-                  <div className="text-xs font-bold text-[#0B1220]">{item}</div>
+                <div key={idx} className="p-3.5 rounded-xl bg-(--bg-surface) border border-(--border-color) text-center shadow-sm">
+                  <div className="text-xs font-bold text-(color:--text-heading)">{item}</div>
                   <div className="text-[10px] text-emerald-600 mt-1 font-medium">Enterprise Ready</div>
                 </div>
               ))}
@@ -306,17 +306,17 @@ app.Run();`}
         )}
 
         {/* Interactive 5-Layer Architecture Visualizer */}
-        <div className="bg-white border border-[#DCE8F8] rounded-3xl p-6 sm:p-8">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#DCE8F8]">
+        <div className="bg-(--bg-surface) border border-(--border-color) rounded-3xl p-6 sm:p-8">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-(--border-color)">
             <div>
-              <div className="text-xs font-mono text-[#2563EB] font-semibold uppercase">
+              <div className="text-xs font-mono text-(color:--text-link) font-semibold uppercase">
                 Interactive Systems Blueprint
               </div>
-              <h3 className="text-xl sm:text-2xl font-bold text-[#0B1220] font-display mt-1">
+              <h3 className="text-xl sm:text-2xl font-bold text-(color:--text-heading) font-display mt-1">
                 Layer-by-Layer Architectural Excellence
               </h3>
             </div>
-            <div className="text-xs text-[#7B8AA3]">
+            <div className="text-xs text-(color:--text-muted)">
               Click any layer to inspect our engineering standards:
             </div>
           </div>
@@ -332,20 +332,20 @@ app.Run();`}
                     onClick={() => setSelectedLayer(idx)}
                     className={`w-full text-left p-4 rounded-2xl border transition-all cursor-pointer flex items-center justify-between ${
                       isSelected
-                        ? 'bg-white border-[#2563EB] shadow-md shadow-cyan-950/40 translate-x-1'
-                        : 'bg-[#F1F7FF] border-[#DCE8F8] hover:border-[#60A5FA]'
+                        ? 'bg-(--bg-surface) border-[#2563EB] shadow-md shadow-cyan-950/40 translate-x-1'
+                        : 'bg-(--bg-tint) border-(--border-color) hover:border-[#60A5FA]'
                     }`}
                   >
                     <div className="flex items-center gap-3">
-                      <span className="w-6 h-6 rounded-full bg-[#F1F7FF] flex items-center justify-center font-mono text-xs font-bold text-[#2563EB]">
+                      <span className="w-6 h-6 rounded-full bg-(--bg-tint) flex items-center justify-center font-mono text-xs font-bold text-(color:--text-link)">
                         {layer.level}
                       </span>
                       <div>
-                        <div className="text-sm font-bold text-[#0B1220]">{layer.name}</div>
-                        <div className="text-xs text-[#7B8AA3]">{layer.subtitle}</div>
+                        <div className="text-sm font-bold text-(color:--text-heading)">{layer.name}</div>
+                        <div className="text-xs text-(color:--text-muted)">{layer.subtitle}</div>
                       </div>
                     </div>
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#F1F7FF] text-[#475569]">
+                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-(--bg-tint) text-(color:--text-body)">
                       {layer.badge}
                     </span>
                   </button>
@@ -354,34 +354,34 @@ app.Run();`}
             </div>
 
             {/* Layer Detail Inspector (Right) */}
-            <div className="lg:col-span-6 p-6 rounded-2xl bg-white border border-[#DCE8F8]/90 flex flex-col justify-between">
+            <div className="lg:col-span-6 p-6 rounded-2xl bg-(--bg-surface) border border-(--border-color)/90 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-xs font-mono font-semibold text-[#2563EB]">
+                  <span className="text-xs font-mono font-semibold text-(color:--text-link)">
                     Layer {architectureLayers[selectedLayer].level} Analysis
                   </span>
-                  <span className="text-xs px-2.5 py-1 rounded-full bg-[#EAF2FF] border border-cyan-800 text-[#2563EB]">
+                  <span className="text-xs px-2.5 py-1 rounded-full bg-(--accent-tint) border border-cyan-800 text-(color:--text-link)">
                     {architectureLayers[selectedLayer].badge}
                   </span>
                 </div>
 
-                <h4 className="text-xl font-bold text-[#0B1220] font-display mb-3">
+                <h4 className="text-xl font-bold text-(color:--text-heading) font-display mb-3">
                   {architectureLayers[selectedLayer].name}
                 </h4>
 
-                <p className="text-[#475569] text-sm leading-relaxed mb-6">
+                <p className="text-(color:--text-body) text-sm leading-relaxed mb-6">
                   {architectureLayers[selectedLayer].description}
                 </p>
 
                 <div className="mb-6">
-                  <div className="text-xs font-semibold text-[#7B8AA3] uppercase tracking-wider mb-2">
+                  <div className="text-xs font-semibold text-(color:--text-muted) uppercase tracking-wider mb-2">
                     Technologies Applied in this Tier:
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {architectureLayers[selectedLayer].techs.map((t, i) => (
                       <span
                         key={i}
-                        className="px-2.5 py-1 rounded-lg bg-white text-[#2563EB] text-xs font-mono border border-[#DCE8F8]"
+                        className="px-2.5 py-1 rounded-lg bg-(--bg-surface) text-(color:--text-link) text-xs font-mono border border-(--border-color)"
                       >
                         {t}
                       </span>
@@ -390,11 +390,11 @@ app.Run();`}
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-[#DCE8F8] flex items-center justify-between">
-                <span className="text-xs text-[#7B8AA3]">Tested &amp; Production Verified</span>
+              <div className="pt-4 border-t border-(--border-color) flex items-center justify-between">
+                <span className="text-xs text-(color:--text-muted)">Tested &amp; Production Verified</span>
                 <button
                   onClick={() => onOpenEstimatorWithStack('.NET Core + React Enterprise')}
-                  className="px-4 py-2 rounded-xl bg-[#2563EB] hover:bg-[#3B82F6] text-[#0B1220] text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5"
+                  className="px-4 py-2 rounded-xl bg-[#2563EB] hover:bg-[#3B82F6] text-(color:--text-heading) text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5"
                 >
                   <span>Build This Stack</span>
                   <ArrowRight className="w-3.5 h-3.5" />

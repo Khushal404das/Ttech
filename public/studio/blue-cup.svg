@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 680 680" aria-labelledby="title">
+<title id="title">Ttech Solutionz</title>
+<defs>
+  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#1377F9"/>
+    <stop offset="5%" stop-color="#002EAF"/>
+    <stop offset="13%" stop-color="#005EED"/>
+    <stop offset="25%" stop-color="#041E86"/>
+    <stop offset="43%" stop-color="#051C68"/>
+    <stop offset="69%" stop-color="#031747"/>
+    <stop offset="88%" stop-color="#042B92"/>
+    <stop offset="95%" stop-color="#0076FF"/>
+    <stop offset="100%" stop-color="#021E94"/>
+  </linearGradient>
+  <linearGradient id="glassEdge" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#1666FC"/>
+    <stop offset="16%" stop-color="#27DFFF"/>
+    <stop offset="34%" stop-color="#0550E4"/>
+    <stop offset="48%" stop-color="#1595FF"/>
+    <stop offset="67%" stop-color="#0947F7"/>
+    <stop offset="92%" stop-color="#49EDFF"/>
+    <stop offset="100%" stop-color="#1261EE"/>
+  </linearGradient>
+  <linearGradient id="inside" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#064CDC"/>
+    <stop offset="15%" stop-color="#0A3594"/>
+    <stop offset="45%" stop-color="#03143F"/>
+    <stop offset="75%" stop-color="#021C6E"/>
+    <stop offset="93%" stop-color="#087EF1"/>
+    <stop offset="100%" stop-color="#00CDFF"/>
+  </linearGradient>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#436BFC"/>
+    <stop offset="24%" stop-color="#008DFD"/>
+    <stop offset="52%" stop-color="#C2FFFF"/>
+    <stop offset="78%" stop-color="#1DB9FF"/>
+    <stop offset="100%" stop-color="#2547FF"/>
+  </linearGradient>
+  <linearGradient id="vapor" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#0B48F4"/>
+    <stop offset="34%" stop-color="#0089FD"/>
+    <stop offset="48%" stop-color="#13DAFF"/>
+    <stop offset="65%" stop-color="#0058FA"/>
+    <stop offset="90%" stop-color="#0A6DFF"/>
+    <stop offset="100%" stop-color="#13CAFF"/>
+  </linearGradient>
+  <linearGradient id="circuit" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#1765FC"/>
+    <stop offset="19%" stop-color="#1EBFFF"/>
+    <stop offset="42%" stop-color="#9AFFFF"/>
+    <stop offset="58%" stop-color="#9AFFFF"/>
+    <stop offset="79%" stop-color="#1EBFFF"/>
+    <stop offset="100%" stop-color="#1575FF"/>
+  </linearGradient>
+  <linearGradient id="chip" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#19E3FF"/>
+    <stop offset="18%" stop-color="#098BFF"/>
+    <stop offset="75%" stop-color="#004DFA"/>
+    <stop offset="100%" stop-color="#0032DB"/>
+  </linearGradient>
+  <radialGradient id="bloom"><stop stop-color="#00DFFF"/><stop offset="0.5" stop-color="#004EFF" stop-opacity="0.7"/><stop offset="1" stop-color="#0031EF" stop-opacity="0"/></radialGradient>
+  <radialGradient id="shade"><stop stop-color="#00133F" stop-opacity="0"/><stop offset="0.83" stop-color="#001350" stop-opacity="0.27"/><stop offset="1" stop-color="#007BFF" stop-opacity="0.68"/></radialGradient>
+</defs>
+<path d="M0 0H680V680H0Z" fill="#030917"/><g transform="translate(112 94)"><g id="Tea-tech"><g id="Handle" fill="none" stroke-linecap="round">
+  <path d="M365 273C433 194 503 235 471 305C447 355 393 387 316 409" stroke="url(#glassEdge)" stroke-width="31"/>
+  <path d="M365 273C433 194 503 235 471 305C447 355 393 387 316 409" stroke="url(#glass)" stroke-width="23"/>
+  <path d="M373 260C432 196 503 236 468 306C489 239 431 214 373 260Z" fill="#B7F6FF"/>
+  <path d="M344 394C395 378 447 346 465 309C451 352 403 381 344 394Z" fill="#48D9FF"/>
+  <path d="M393 262C425 230 463 244 464 268C455 247 423 243 393 262Z" fill="#29CAFF"/>
+</g><g id="Foot"><path fill="url(#glass)" stroke="#1579FA" stroke-width="4" d="M102 442L108 475C111 498 269 498 272 475L278 442Z"/>
+<path fill="url(#accent)" d="M108 467C131 483 246 486 273 466C265 493 114 494 108 467Z"/>
+<ellipse cx="190" cy="456" rx="95" ry="15" fill="url(#inside)" stroke="url(#glassEdge)" stroke-width="6"/>
+<ellipse cx="190" cy="456" rx="60" ry="6" fill="url(#accent)"/></g><g id="Cup">
+ <path fill="url(#glass)" stroke="url(#glassEdge)" stroke-width="7" d="M6 237C6 335 40 409 110 452C131 464 249 464 270 452C340 409 374 335 374 237Z"/>
+ <path fill="url(#shade)" d="M6 237C6 335 40 409 110 452C131 464 249 464 270 452C340 409 374 335 374 237Z"/>
+ <path fill="#00A8FF" d="M18 249C26 351 69 427 122 449C67 402 44 339 45 252Z" opacity=".67"/>
+ <path fill="#74EEFF" d="M24 248C29 342 63 390 84 413C53 360 41 316 37 251Z" opacity=".8"/>
+ <path fill="#0087FF" d="M338 249C337 356 276 435 250 452C307 433 359 342 353 248Z" opacity=".7"/>
+ <path fill="#004DF1" d="M307 252L293 308L319 299L329 249ZM103 258L111 302L78 288L71 255Z" opacity=".57"/>
+ <path fill="#005AF1" d="M151 457C112 444 84 399 81 382L121 409L131 425L167 458ZM256 450L312 382L294 396L267 411L232 454Z"/>
+ <path fill="url(#glassEdge)" d="M30 358C58 402 98 431 143 443C87 434 60 414 30 358Z"/>
+ <ellipse cx="190" cy="453" rx="93" ry="10" fill="url(#inside)" stroke="url(#glassEdge)" stroke-width="4"/>
+ <ellipse cx="190" cy="453" rx="53" ry="5" fill="url(#accent)"/>
+ <ellipse cx="190" cy="237" rx="184" ry="25" stroke="url(#glassEdge)" stroke-width="7" fill="url(#inside)"/>
+ <ellipse cx="190" cy="239" rx="177" ry="20" stroke="url(#accent)" stroke-width="2.5" fill="none"/>
+ <path fill="#26A8FF" d="M28 247C116 225 266 227 350 246C308 231 69 223 28 247Z" opacity=".68"/>
+</g><g id="Steam" fill="url(#vapor)">
+  <path d="M187 252C111 166 237 153 244 100C252 57 175 55 198 0C193 46 271 47 264 105C258 166 150 177 187 252Z"/>
+  <path d="M201 251C154 183 265 153 258 116C259 159 164 192 201 251Z" fill="#0DC5FF"/>
+  <path d="M104 243C44 150 173 156 167 75C191 148 61 161 104 243Z"/>
+  <path d="M89 222C54 155 152 144 157 110C142 146 64 144 89 222Z" fill="#0678F4"/>
+  <path d="M270 237C214 146 360 155 337 59C385 147 233 156 270 237Z"/>
+  <path d="M262 181C294 151 353 148 350 98C361 153 297 157 262 181Z" fill="#0884FF"/>
+  <path d="M175 228C142 152 274 155 248 75C284 151 150 165 175 228Z" fill="#A7FCFF"/>
+  <path d="M19 243C76 266 291 265 365 240C313 271 69 271 19 243Z" fill="#DBFFFF"/>
+</g><g id="Processor">
+  <circle cx="190" cy="346" r="94" fill="url(#bloom)"/>
+  <g fill="none" stroke="url(#circuit)" stroke-width="4.7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M150 322H127L103 298H76L56 278M150 338H99L78 317H39M150 354H97L74 377H53M150 370H127L103 394H86
+    M230 322H253L277 298H304L324 278M230 338H281L302 317H341M230 354H283L306 377H327M230 370H253L277 394H294"/>
+  </g>
+  <g fill="#86F4FF"><circle cx="103" cy="298" r="4.7"/><circle cx="39" cy="317" r="4.7"/><circle cx="74" cy="377" r="4.7"/><circle cx="103" cy="394" r="4.7"/><circle cx="277" cy="298" r="4.7"/><circle cx="341" cy="317" r="4.7"/><circle cx="306" cy="377" r="4.7"/><circle cx="277" cy="394" r="4.7"/></g>
+  <path d="M166 292V306M166 386V400M136 322H150M230 322H244M182 292V306M182 386V400M136 338H150M230 338H244M198 292V306M198 386V400M136 354H150M230 354H244M214 292V306M214 386V400M136 370H150M230 370H244" fill="none" stroke="#7FF6FF" stroke-width="7.4" stroke-linecap="round"/>
+  <rect x="150" y="306" width="80" height="80" rx="12" fill="#002389" stroke="#007DFF" stroke-width="12"/>
+  <rect x="150" y="306" width="80" height="80" rx="12" fill="#022776" stroke="#ACFFFF" stroke-width="5"/>
+  <rect x="173" y="329" width="34" height="34" rx="4" fill="url(#chip)" stroke="#24DFFF" stroke-width="2"/>
+</g></g></g>
+</svg>

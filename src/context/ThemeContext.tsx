@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 
-export type Theme = 'light';
+export type Theme = 'light' | 'dark';
 
 interface ThemeContextType {
   theme: Theme;
@@ -9,31 +9,39 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-const THEME_STORAGE_KEY = 'ttech_theme';
+const THEME_STORAGE_KEY = 'ttech_appearance';
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [theme, setThemeState] = useState<Theme>('light');
 
-  const applyTheme = (targetTheme: Theme) => {
+  function applyTheme(mode: Theme) {
     const root = document.documentElement;
-    root.classList.remove('dark');
-    root.classList.add('light');
-    root.setAttribute('data-theme', 'light');
-    root.style.colorScheme = 'light';
-  };
+    root.classList.remove('light', 'dark');
+    root.classList.add(mode);
+    root.dataset.theme = mode;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', mode === 'dark' ? '#040F21' : '#ffffff');
+    setThemeState(mode);
+  }
 
+  const manual = React.useRef(false);
   useEffect(() => {
-    applyTheme(theme);
-    try {
-      localStorage.setItem(THEME_STORAGE_KEY, 'light');
-    } catch {
-      // ignore
-    }
-  }, [theme]);
+    const system = matchMedia('(prefers-color-scheme: dark)');
+    const sync = () => {
+      if (manual.current) return;
+      let saved;
+      try { saved = localStorage.getItem(THEME_STORAGE_KEY); } catch { /* Storage may be unavailable. */ }
+      applyTheme(saved === 'dark' || saved === 'light' ? saved : system.matches ? 'dark' : 'light');
+    };
+    sync();
+    system.addEventListener('change', sync);
+    return () => system.removeEventListener('change', sync);
+  }, []);
 
-  const setTheme = (newTheme: Theme) => {
-    setThemeState(newTheme);
-  };
+  function setTheme(mode: Theme) {
+    manual.current = true;
+    applyTheme(mode);
+    try { localStorage.setItem(THEME_STORAGE_KEY, mode); } catch { /* Keep session choice in memory. */ }
+  }
 
   return <ThemeContext.Provider value={{ theme, setTheme }}>{children}</ThemeContext.Provider>;
 };

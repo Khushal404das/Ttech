@@ -169,17 +169,17 @@ export const TtechLogo: React.FC<TtechLogoProps> = ({
       {/* Brand Typography */}
       <div className="flex flex-col">
         <div className="flex items-baseline gap-1.5 leading-none">
-          <span className={`font-display font-extrabold tracking-tight ${textSizes[size]} ${isDarkBanner ? 'text-white' : 'text-[#0B1220]'}`}>
+          <span className={`font-display font-extrabold tracking-tight ${textSizes[size]} ${isDarkBanner ? 'text-white' : 'text-(color:--text-heading)'}`}>
             Ttech
           </span>
-          <span className={`font-display font-bold uppercase ${isDarkBanner ? 'text-[#60A5FA]' : 'text-[#2563EB]'} ${subTextSizes[size]}`}>
+          <span className={`font-display font-bold uppercase ${isDarkBanner ? 'text-[#60A5FA]' : 'text-(color:--text-link)'} ${subTextSizes[size]}`}>
             SOLUTIONS
           </span>
         </div>
 
         {showTagline && (
           <div className="mt-1 flex items-center gap-1.5 leading-none">
-            <span className={`font-medium tracking-wide ${sloganSizes[size]} ${isDarkBanner ? 'text-white/90' : 'text-[#7B8AA3]'}`}>
+            <span className={`font-medium tracking-wide ${sloganSizes[size]} ${isDarkBanner ? 'text-white/90' : 'text-(color:--text-muted)'}`}>
               Think. Transform. Trust.
             </span>
           </div>

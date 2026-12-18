@@ -64,8 +64,8 @@ export const SocialLinks: React.FC<SocialLinksProps> = ({ variant = 'dark', clas
           style={{ ['--brand' as string]: hover }}
           className={
             variant === 'dark'
-              ? 'p-2.5 rounded-xl bg-white/5 border border-white/10 text-[#D8DEE9] transition-colors hover:text-[var(--brand)] hover:border-[var(--brand)]/30'
-              : 'flex h-11 w-11 items-center justify-center rounded-xl bg-[#F1F7FF] border border-[#DCE8F8] text-[#2563EB] transition-all hover:-translate-y-0.5 hover:bg-white hover:text-[var(--brand)] hover:border-[var(--brand)] hover:shadow-md'
+              ? 'p-2.5 rounded-xl bg-(--bg-surface)/5 border border-white/10 text-[#D8DEE9] transition-colors hover:text-[var(--brand)] hover:border-[var(--brand)]/30'
+              : 'flex h-11 w-11 items-center justify-center rounded-xl bg-(--bg-tint) border border-(--border-color) text-(color:--text-link) transition-all hover:-translate-y-0.5 hover:bg-(--bg-surface) hover:text-[var(--brand)] hover:border-[var(--brand)] hover:shadow-md'
           }
         >
           <Icon className={variant === 'dark' ? 'w-4 h-4' : 'w-5 h-5'} />

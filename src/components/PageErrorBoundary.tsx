@@ -38,10 +38,10 @@ export class PageErrorBoundary extends React.Component<Props, State> {
   render() {
     if (!this.state.error) return this.props.children;
     return (
-      <main className="flex min-h-[70svh] flex-1 items-center justify-center bg-[#F8FBFF] px-4 pt-24">
-        <div className="max-w-md rounded-3xl border border-[#DCE8F8] bg-white p-8 text-center shadow-sm">
-          <h1 className="font-display text-2xl font-extrabold text-[#0B1220]">This page didn&apos;t load properly</h1>
-          <p className="mt-3 text-sm leading-relaxed text-[#475569]">
+      <main className="flex min-h-[70svh] flex-1 items-center justify-center bg-(--bg-page) px-4 pt-24">
+        <div className="max-w-md rounded-3xl border border-(--border-color) bg-(--bg-surface) p-8 text-center shadow-sm">
+          <h1 className="font-display text-2xl font-extrabold text-(color:--text-heading)">This page didn&apos;t load properly</h1>
+          <p className="mt-3 text-sm leading-relaxed text-(color:--text-body)">
             It&apos;s usually a brief connection hiccup or a just-released update. Reloading fixes it.
           </p>
           <button

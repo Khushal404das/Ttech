@@ -19,8 +19,8 @@ const STYLES: Record<Variant, string> = {
   primary:
     'gap-2.5 rounded-2xl bg-gradient-to-r from-[#3B82F6] to-[#1D4ED8] px-7 py-4 text-sm font-bold text-white shadow-[0_8px_20px_rgba(37,99,235,.35)] hover:shadow-[0_12px_28px_rgba(37,99,235,.45)] hover:-translate-y-0.5',
   secondary:
-    'gap-2.5 rounded-2xl border border-[#DCE8F8] bg-white px-7 py-4 text-sm font-semibold text-[#0B1220] shadow-sm hover:border-[#2563EB] hover:bg-[#F1F7FF]',
-  dark: 'gap-2.5 rounded-2xl bg-white px-7 py-4 text-sm font-bold text-[#0B1220] shadow-lg hover:bg-[#EAF2FF] hover:-translate-y-0.5',
+    'gap-2.5 rounded-2xl border border-(--border-color) bg-(--bg-surface) px-7 py-4 text-sm font-semibold text-(color:--text-heading) shadow-sm hover:border-[#2563EB] hover:bg-(--bg-tint)',
+  dark: 'gap-2.5 rounded-2xl bg-(--bg-surface) px-7 py-4 text-sm font-bold text-(color:--text-heading) shadow-lg hover:bg-(--accent-tint) hover:-translate-y-0.5',
   compact:
     'gap-2 rounded-xl bg-[#2563EB] px-4 py-2 text-xs font-bold text-white shadow-[0_8px_20px_rgba(37,99,235,.4)] hover:bg-[#1D4ED8]',
 };

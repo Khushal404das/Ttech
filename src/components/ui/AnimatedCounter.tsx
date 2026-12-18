@@ -23,13 +23,14 @@ export const AnimatedCounter: React.FC<AnimatedCounterProps> = ({
   className = '',
   decimals = 0,
 }) => {
-  const [value, setValue] = useState(from);
+  const [value, setValue] = useState(to);
   const elementRef = useRef<HTMLSpanElement>(null);
   const hasAnimated = useRef(false);
 
   useEffect(() => {
     const element = elementRef.current;
-    if (!element) return;
+    if (!element || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let frame = 0;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -48,13 +49,13 @@ export const AnimatedCounter: React.FC<AnimatedCounterProps> = ({
               setValue(current);
 
               if (progress < 1) {
-                window.requestAnimationFrame(step);
+                frame = window.requestAnimationFrame(step);
               } else {
                 setValue(to);
               }
             };
 
-            window.requestAnimationFrame(step);
+            frame = window.requestAnimationFrame(step);
           }
         });
       },
@@ -62,7 +63,10 @@ export const AnimatedCounter: React.FC<AnimatedCounterProps> = ({
     );
 
     observer.observe(element);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
   }, [from, to, duration]);
 
   const formattedValue = decimals > 0 ? value.toFixed(decimals) : Math.round(value).toLocaleString();

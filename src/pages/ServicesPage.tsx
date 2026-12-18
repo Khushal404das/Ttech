@@ -6,24 +6,30 @@ import { ServicesSection } from '../components/ServicesSection';
 import { ProjectEstimatorSection } from '../components/ProjectEstimatorSection';
 import { AIConsultantSection } from '../components/AIConsultantSection';
 import { Footer } from '../components/Footer';
-import type { AppSection } from '../types';
+
+const quoteCategories: Record<string, string> = {
+  'Software Development': 'Custom Enterprise Software (.NET)',
+  'Web Applications & SAAS': 'SaaS Platform & Multi-Tenant App',
+  'Website Development': 'Corporate Website & Landing Page',
+  'Full Stack Development': 'Full Stack Web Application',
+  'AI Automation & Intelligent Solutions': 'AI Automation & Intelligent Pipeline',
+  'UI/UX Design & Figma to Web': 'UI/UX Design & Figma Prototype',
+  'E-Commerce Solutions': 'E-Commerce Store & Checkout',
+};
 
 export default function ServicesPage() {
   const navigate = useNavigate();
 
   const [estimatorService, setEstimatorService] = useState('SaaS Platform & Multi-Tenant App');
-  const [estimatorStack, setEstimatorStack] = useState('.NET Core 9 + React 19 (Enterprise)');
+  const estimatorStack = '.NET Core 9 + React 19 (Enterprise)';
 
   const handleOpenConsultation = (serviceTitle?: string) => {
     navigate('/contact', { state: { service: serviceTitle } });
   };
 
   const handleSelectServiceForQuote = (serviceTitle: string) => {
-    setEstimatorService(serviceTitle);
-    setTimeout(() => {
-      const el = document.getElementById('estimator');
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 50);
+    setEstimatorService(quoteCategories[serviceTitle] ?? serviceTitle);
+    navigate('/services#estimator');
   };
 
   const handleLockEstimate = (estimateSummary: {
@@ -40,7 +46,7 @@ export default function ServicesPage() {
         stack: estimateSummary.stack,
         budget: estimateSummary.budgetRange,
         timeline: estimateSummary.timeline,
-        description: `Locked Estimate Details:\n- Selected Modules: ${estimateSummary.features.join(', ')}\n- Delivery Urgency: ${estimateSummary.urgency}`,
+        description: `Project estimate\n- Features ${estimateSummary.features.join(', ')}\n- Schedule ${estimateSummary.urgency}`,
       },
     });
   };
@@ -64,25 +70,23 @@ export default function ServicesPage() {
       />
       <BreadcrumbStructuredData items={[{ name: 'Services', path: '/services' }]} />
       <main className="flex-1 pt-20">
-      <ServicesSection
-        onSelectServiceForQuote={handleSelectServiceForQuote}
-        onOpenConsultation={handleOpenConsultation}
-      />
-      <ProjectEstimatorSection
-        initialService={estimatorService}
-        initialStack={estimatorStack}
-        onLockEstimate={handleLockEstimate}
-      />
-      <AIConsultantSection
-        onOpenConsultation={handleOpenConsultation}
-        onTransferToInquiry={handleTransferToInquiry}
-        onOpenEstimator={() => {
-          const el = document.getElementById('estimator');
-          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }}
-      />
-      <Footer onOpenConsultation={handleOpenConsultation} />
-    </main>
+        <ServicesSection
+          onSelectServiceForQuote={handleSelectServiceForQuote}
+          onOpenConsultation={handleOpenConsultation}
+        />
+        <ProjectEstimatorSection
+          initialService={estimatorService}
+          onServiceChange={setEstimatorService}
+          initialStack={estimatorStack}
+          onLockEstimate={handleLockEstimate}
+        />
+        <AIConsultantSection
+          onOpenConsultation={handleOpenConsultation}
+          onTransferToInquiry={handleTransferToInquiry}
+          onOpenEstimator={() => navigate('/services#estimator')}
+        />
+        <Footer onOpenConsultation={handleOpenConsultation} />
+      </main>
     </>
   );
 }

@@ -137,17 +137,17 @@ return <CyberCanvas renderState={state} />;`,
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Banner Header Tag */}
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-8 pb-4 border-b border-[#DCE8F8]">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-8 pb-4 border-b border-(--border-color)">
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-[#2563EB] animate-ping inline-block" />
-            <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#2563EB]">
+            <span className="text-xs font-mono font-bold uppercase tracking-widest text-(color:--text-link)">
               Agency Master Banner Showcase
             </span>
           </div>
 
           {/* "Let's Build Together" handwritten-style neon badge */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-cyan-950/80 via-blue-950/80 to-purple-950/80 border border-cyan-400/40 text-cyan-200 text-xs font-semibold shadow-md shadow-cyan-950/50">
-            <Sparkles className="w-3.5 h-3.5 text-[#2563EB] animate-spin" />
+            <Sparkles className="w-3.5 h-3.5 text-(color:--text-link) animate-spin" />
             <span className="italic font-display tracking-wide">Let&apos;s Build Together</span>
           </div>
         </div>
@@ -183,14 +183,14 @@ return <CyberCanvas renderState={state} />;`,
             {/* Left Column: Brand Logo + 5 Cyber Service Nodes */}
             <div className="lg:col-span-5 space-y-6">
               {/* Ttech Solutions Logo with Circuit Steam */}
-              <div className="p-4 rounded-2xl bg-white/60 border border-[#2563EB]/20 ">
+              <div className="p-4 rounded-2xl bg-(--bg-surface)/60 border border-[#2563EB]/20 ">
                 <TtechLogo size="lg" showTagline={true} />
               </div>
 
               {/* Interactive Service Nodes List */}
               <div className="space-y-2.5">
-                <div className="text-[11px] font-mono text-[#2563EB] uppercase tracking-wider flex items-center gap-1.5 px-1">
-                  <Zap className="w-3 h-3 text-[#2563EB] animate-pulse" />
+                <div className="text-[11px] font-mono text-(color:--text-link) uppercase tracking-wider flex items-center gap-1.5 px-1">
+                  <Zap className="w-3 h-3 text-(color:--text-link) animate-pulse" />
                   <span>Interactive Core Competencies (Click to switch preview)</span>
                 </div>
 
@@ -204,26 +204,26 @@ return <CyberCanvas renderState={state} />;`,
                         onClick={() => setActiveServiceIdx(idx)}
                         className={`flex items-center gap-3.5 p-3 rounded-xl border text-left transition-all cursor-pointer group ${
                           isActive
-                            ? 'bg-gradient-to-r from-cyan-950/90 to-blue-950/80 border-cyan-400 text-[#0B1220] shadow-lg shadow-[#2563EB]/20 translate-x-1'
-                            : 'bg-white0 border-[#DCE8F8] text-[#475569] hover:bg-white hover:border-[#2563EB]/30'
+                            ? 'bg-gradient-to-r from-cyan-950/90 to-blue-950/80 border-cyan-400 text-(color:--text-heading) shadow-lg shadow-[#2563EB]/20 translate-x-1'
+                            : 'bg-(--bg-surface)0 border-(--border-color) text-(color:--text-body) hover:bg-(--bg-surface) hover:border-[#2563EB]/30'
                         }`}
                       >
                         {/* Glowing neon rounded square icon */}
                         <div
                           className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border transition-all ${
                             isActive
-                              ? 'bg-[#3B82F6]/20 border-cyan-400 text-[#2563EB] shadow-md shadow-cyan-400/40 scale-105'
-                              : 'bg-white border-[#DCE8F8] text-[#7B8AA3] group-hover:text-[#2563EB] group-hover:border-[#2563EB]/30'
+                              ? 'bg-[#3B82F6]/20 border-cyan-400 text-(color:--text-link) shadow-md shadow-cyan-400/40 scale-105'
+                              : 'bg-(--bg-surface) border-(--border-color) text-(color:--text-muted) group-hover:text-(color:--text-link) group-hover:border-[#2563EB]/30'
                           }`}
                         >
                           <IconComponent className="w-5 h-5" />
                         </div>
 
                         <div className="min-w-0 flex-1">
-                          <div className="text-sm font-bold truncate group-hover:text-[#0B1220] transition-colors">
+                          <div className="text-sm font-bold truncate group-hover:text-(color:--text-heading) transition-colors">
                             {svc.title}
                           </div>
-                          <div className="text-[11px] text-[#7B8AA3] font-mono flex items-center gap-1.5 mt-0.5">
+                          <div className="text-[11px] text-(color:--text-muted) font-mono flex items-center gap-1.5 mt-0.5">
                             <span className={`w-1.5 h-1.5 rounded-full ${isActive ? 'bg-[#2563EB] animate-pulse' : 'bg-slate-500'}`} />
                             <span className="truncate">{svc.badge}</span>
                           </div>
@@ -232,8 +232,8 @@ return <CyberCanvas renderState={state} />;`,
                         <ArrowRight
                           className={`w-4 h-4 transition-transform ${
                             isActive
-                              ? 'text-[#2563EB] translate-x-1'
-                              : 'text-[#7B8AA3] group-hover:text-[#7B8AA3]'
+                              ? 'text-(color:--text-link) translate-x-1'
+                              : 'text-(color:--text-muted) group-hover:text-(color:--text-muted)'
                           }`}
                         />
                       </button>
@@ -249,13 +249,13 @@ return <CyberCanvas renderState={state} />;`,
               <div className="flex-1 rounded-2xl p-1 bg-gradient-to-b from-[#3B82F6]/40 via-slate-700 to-slate-900 shadow-2xl shadow-cyan-900/50 flex flex-col">
                 <div className="bg-[#030919] rounded-xl border border-[#2563EB]/30 flex-1 flex flex-col overflow-hidden">
                   {/* Laptop Top Browser Bar */}
-                  <div className="flex items-center justify-between px-3 py-2 bg-white border-b border-[#DCE8F8]">
+                  <div className="flex items-center justify-between px-3 py-2 bg-(--bg-surface) border-b border-(--border-color)">
                     <div className="flex items-center gap-1.5">
                       <div className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
                       <div className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
                       <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
                     </div>
-                    <div className="text-[10px] font-mono text-[#7B8AA3] bg-white px-3 py-0.5 rounded-md border border-[#DCE8F8]">
+                    <div className="text-[10px] font-mono text-(color:--text-muted) bg-(--bg-surface) px-3 py-0.5 rounded-md border border-(--border-color)">
                       https://ttechsolutionz.dev/{currentService.id}
                     </div>
                     <span className="text-[10px] font-mono text-emerald-400 font-semibold flex items-center gap-1">
@@ -267,39 +267,39 @@ return <CyberCanvas renderState={state} />;`,
                   {/* Laptop Screen Content */}
                   <div className="p-4 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
                     <div>
-                      <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#EAF2FF] border border-[#2563EB]/30 text-[#2563EB] text-[10px] font-semibold mb-2">
-                        <Sparkles className="w-3 h-3 text-[#2563EB]" />
+                      <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-(--accent-tint) border border-[#2563EB]/30 text-(color:--text-link) text-[10px] font-semibold mb-2">
+                        <Sparkles className="w-3 h-3 text-(color:--text-link)" />
                         <span>Ideas to Intelligent Solutions</span>
                       </div>
-                      <h4 className="text-lg sm:text-xl font-display font-extrabold text-[#0B1220] leading-tight">
+                      <h4 className="text-lg sm:text-xl font-display font-extrabold text-(color:--text-heading) leading-tight">
                         {currentService.screenTitle}
                       </h4>
-                      <p className="text-xs text-[#475569] mt-1.5 leading-relaxed">
+                      <p className="text-xs text-(color:--text-body) mt-1.5 leading-relaxed">
                         {currentService.screenSubtitle}
                       </p>
                     </div>
 
                     {/* Live Simulated Code snippet */}
-                    <div className="p-3 rounded-xl bg-white/90 border border-[#DCE8F8] font-mono text-[11px] text-[#2563EB] overflow-x-auto">
-                      <div className="flex items-center justify-between text-[#7B8AA3] text-[9px] mb-1 border-b border-[#DCE8F8] pb-1">
+                    <div className="p-3 rounded-xl bg-(--bg-surface)/90 border border-(--border-color) font-mono text-[11px] text-(color:--text-link) overflow-x-auto">
+                      <div className="flex items-center justify-between text-(color:--text-muted) text-[9px] mb-1 border-b border-(--border-color) pb-1">
                         <span>LIVE RUNTIME EXECUTION</span>
                         <span className="text-emerald-400">{currentService.metric}</span>
                       </div>
-                      <pre className="text-[#475569] leading-tight">
+                      <pre className="text-(color:--text-body) leading-tight">
                         <code>{currentService.codeSnippet}</code>
                       </pre>
                     </div>
 
                     {/* Performance & Trust metrics */}
-                    <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[#DCE8F8]">
-                      <div className="p-2 rounded-lg bg-white border border-[#DCE8F8] text-center">
-                        <div className="text-[10px] text-[#7B8AA3]">Benchmark</div>
-                        <div className="text-xs font-bold text-[#2563EB] font-display">
+                    <div className="grid grid-cols-2 gap-2 pt-2 border-t border-(--border-color)">
+                      <div className="p-2 rounded-lg bg-(--bg-surface) border border-(--border-color) text-center">
+                        <div className="text-[10px] text-(color:--text-muted)">Benchmark</div>
+                        <div className="text-xs font-bold text-(color:--text-link) font-display">
                           {currentService.stats}
                         </div>
                       </div>
-                      <div className="p-2 rounded-lg bg-white border border-[#DCE8F8] text-center">
-                        <div className="text-[10px] text-[#7B8AA3]">Production SLA</div>
+                      <div className="p-2 rounded-lg bg-(--bg-surface) border border-(--border-color) text-center">
+                        <div className="text-[10px] text-(color:--text-muted)">Production SLA</div>
                         <div className="text-xs font-bold text-emerald-400 font-display">
                           100% Guaranteed
                         </div>
@@ -310,7 +310,7 @@ return <CyberCanvas renderState={state} />;`,
                     <div className="flex items-center justify-between pt-1">
                       <button
                         onClick={onStartProject}
-                        className="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-[#3B82F6] hover:to-blue-500 text-[#0B1220] font-bold text-xs shadow-md shadow-[#2563EB]/20 transition-all flex items-center gap-1.5 cursor-pointer"
+                        className="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-[#3B82F6] hover:to-blue-500 text-(color:--text-heading) font-bold text-xs shadow-md shadow-[#2563EB]/20 transition-all flex items-center gap-1.5 cursor-pointer"
                       >
                         <span>Start Your Project</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -318,7 +318,7 @@ return <CyberCanvas renderState={state} />;`,
 
                       <button
                         onClick={onExploreServices}
-                        className="text-xs font-semibold text-[#2563EB] hover:text-[#0B1220] transition-colors cursor-pointer"
+                        className="text-xs font-semibold text-(color:--text-link) hover:text-(color:--text-heading) transition-colors cursor-pointer"
                       >
                         All Capabilities &rarr;
                       </button>
@@ -328,8 +328,8 @@ return <CyberCanvas renderState={state} />;`,
               </div>
 
               {/* Right Stack Tech Badges Bar (matching the banner layout) */}
-              <div className="w-full md:w-36 flex md:flex-col justify-between gap-1.5 p-3 rounded-2xl bg-white/80 border border-[#DCE8F8] ">
-                <div className="hidden md:block text-[10px] font-mono uppercase tracking-wider text-[#7B8AA3] text-center pb-2 border-b border-[#DCE8F8]">
+              <div className="w-full md:w-36 flex md:flex-col justify-between gap-1.5 p-3 rounded-2xl bg-(--bg-surface)/80 border border-(--border-color) ">
+                <div className="hidden md:block text-[10px] font-mono uppercase tracking-wider text-(color:--text-muted) text-center pb-2 border-b border-(--border-color)">
                   Tech Core
                 </div>
 
@@ -339,13 +339,13 @@ return <CyberCanvas renderState={state} />;`,
                     return (
                       <div
                         key={tb.name}
-                        className="flex items-center gap-2 p-1.5 rounded-lg bg-white hover:bg-[#F1F7FF] border border-[#DCE8F8] hover:border-[#2563EB]/30 w-full transition-all group cursor-default"
+                        className="flex items-center gap-2 p-1.5 rounded-lg bg-(--bg-surface) hover:bg-(--bg-tint) border border-(--border-color) hover:border-[#2563EB]/30 w-full transition-all group cursor-default"
                         title={tb.name}
                       >
                         <div className="w-6 h-6 flex items-center justify-center shrink-0">
                           <IconComponent size={20} />
                         </div>
-                        <span className="hidden md:inline text-[11px] font-semibold text-[#475569] group-hover:text-[#2563EB] transition-colors">
+                        <span className="hidden md:inline text-[11px] font-semibold text-(color:--text-body) group-hover:text-(color:--text-link) transition-colors">
                           {tb.name}
                         </span>
                       </div>

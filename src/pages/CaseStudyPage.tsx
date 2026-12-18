@@ -45,11 +45,11 @@ export default function CaseStudyPage() {
         keywords={project.technologies}
         sameAs={project.links.map((l) => l.href)}
       />
-      <main className="flex-1 bg-[#F8FBFF] pt-24 pb-16">
+      <main className="flex-1 bg-(--bg-page) pt-24 pb-16">
         <article className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <Link
             to="/work"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#2563EB] no-underline hover:text-[#1D4ED8]"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-(color:--text-link) no-underline hover:text-(color:--text-link)"
           >
             <ArrowLeft className="h-4 w-4" />
             All projects
@@ -58,16 +58,16 @@ export default function CaseStudyPage() {
           {/* Header */}
           <header className="mt-6">
             <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-              <span className="rounded-lg bg-[#EAF2FF] px-2.5 py-1 font-mono uppercase tracking-wider text-[#2563EB]">
+              <span className="rounded-lg bg-(--accent-tint) px-2.5 py-1 font-mono uppercase tracking-wider text-(color:--text-link)">
                 {project.category}
               </span>
-              <span className="text-[#7B8AA3]">{project.client}</span>
+              <span className="text-(color:--text-muted)">{project.client}</span>
             </div>
-            <h1 className="mt-4 font-display text-3xl font-extrabold leading-tight tracking-tight text-[#0B1220] sm:text-5xl">
+            <h1 className="mt-4 font-display text-3xl font-extrabold leading-tight tracking-tight text-(color:--text-heading) sm:text-5xl">
               {project.title}
             </h1>
-            <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#475569] sm:text-lg">{project.tagline}</p>
-            <p className="mt-2 text-xs text-[#7B8AA3]">
+            <p className="mt-4 max-w-3xl text-base leading-relaxed text-(color:--text-body) sm:text-lg">{project.tagline}</p>
+            <p className="mt-2 text-xs text-(color:--text-muted)">
               Case study by Ttech SOLUTIONS · Last updated <time dateTime={CONTENT_UPDATED}>{formatDate(CONTENT_UPDATED)}</time>
             </p>
 
@@ -97,44 +97,44 @@ export default function CaseStudyPage() {
           <ProjectVisual
             project={project}
             eager
-            className="mt-8 aspect-[16/10] w-full rounded-3xl border border-[#DCE8F8] shadow-[0_20px_50px_rgba(37,99,235,0.12)]"
+            className="mt-8 aspect-[16/10] w-full rounded-3xl border border-(--border-color) shadow-[0_20px_50px_rgba(37,99,235,0.12)]"
           />
 
           {/* Highlights */}
-          <div className="mt-6 grid grid-cols-3 gap-2 rounded-2xl border border-[#DCE8F8] bg-white p-3 text-center sm:gap-4 sm:p-5">
+          <div className="mt-6 grid grid-cols-3 gap-2 rounded-2xl border border-(--border-color) bg-(--bg-surface) p-3 text-center sm:gap-4 sm:p-5">
             {project.highlights.map((h) => (
               <div key={h.label}>
-                <div className="font-display text-base font-extrabold text-[#2563EB] sm:text-2xl">{h.value}</div>
-                <div className="mt-0.5 text-[11px] text-[#7B8AA3] sm:text-xs">{h.label}</div>
+                <div className="font-display text-base font-extrabold text-(color:--text-link) sm:text-2xl">{h.value}</div>
+                <div className="mt-0.5 text-[11px] text-(color:--text-muted) sm:text-xs">{h.label}</div>
               </div>
             ))}
           </div>
 
           {/* Challenge & solution */}
           <div className="mt-12 grid gap-6 md:grid-cols-2">
-            <section className="rounded-3xl border border-[#DCE8F8] bg-white p-6 sm:p-8">
-              <h2 className="flex items-center gap-2 font-display text-xl font-bold text-[#0B1220]">
-                <Target className="h-5 w-5 text-[#2563EB]" /> The challenge
+            <section className="rounded-3xl border border-(--border-color) bg-(--bg-surface) p-6 sm:p-8">
+              <h2 className="flex items-center gap-2 font-display text-xl font-bold text-(color:--text-heading)">
+                <Target className="h-5 w-5 text-(color:--text-link)" /> The challenge
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#475569] sm:text-base">{project.problem}</p>
+              <p className="mt-3 text-sm leading-relaxed text-(color:--text-body) sm:text-base">{project.problem}</p>
             </section>
-            <section className="rounded-3xl border border-[#DCE8F8] bg-white p-6 sm:p-8">
-              <h2 className="flex items-center gap-2 font-display text-xl font-bold text-[#0B1220]">
-                <Lightbulb className="h-5 w-5 text-[#2563EB]" /> What we built
+            <section className="rounded-3xl border border-(--border-color) bg-(--bg-surface) p-6 sm:p-8">
+              <h2 className="flex items-center gap-2 font-display text-xl font-bold text-(color:--text-heading)">
+                <Lightbulb className="h-5 w-5 text-(color:--text-link)" /> What we built
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#475569] sm:text-base">{project.solution}</p>
+              <p className="mt-3 text-sm leading-relaxed text-(color:--text-body) sm:text-base">{project.solution}</p>
             </section>
           </div>
 
           {/* Features */}
-          <section className="mt-6 rounded-3xl border border-[#DCE8F8] bg-white p-6 sm:p-8">
-            <h2 className="flex items-center gap-2 font-display text-xl font-bold text-[#0B1220]">
-              <Wrench className="h-5 w-5 text-[#2563EB]" /> Key features
+          <section className="mt-6 rounded-3xl border border-(--border-color) bg-(--bg-surface) p-6 sm:p-8">
+            <h2 className="flex items-center gap-2 font-display text-xl font-bold text-(color:--text-heading)">
+              <Wrench className="h-5 w-5 text-(color:--text-link)" /> Key features
             </h2>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
               {project.features.map((f) => (
-                <li key={f} className="flex gap-2.5 text-sm leading-relaxed text-[#475569]">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#2563EB]" />
+                <li key={f} className="flex gap-2.5 text-sm leading-relaxed text-(color:--text-body)">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-(color:--text-link)" />
                   <span>{f}</span>
                 </li>
               ))}
@@ -144,7 +144,7 @@ export default function CaseStudyPage() {
           {/* Screenshots */}
           {project.gallery && project.gallery.length > 0 && (
             <section className="mt-6">
-              <h2 className="font-display text-xl font-bold text-[#0B1220]">Screens</h2>
+              <h2 className="font-display text-xl font-bold text-(color:--text-heading)">Screens</h2>
               {/* Phone screenshots (all portrait) sit side by side on wider screens */}
               <div
                 className={`mt-4 grid gap-5 ${
@@ -152,7 +152,7 @@ export default function CaseStudyPage() {
                 }`}
               >
                 {project.gallery.map((shot) => (
-                  <figure key={shot.src} className="overflow-hidden rounded-3xl border border-[#DCE8F8] bg-white">
+                  <figure key={shot.src} className="overflow-hidden rounded-3xl border border-(--border-color) bg-(--bg-surface)">
                     <div className="bg-[#F1F5F9]">
                       <img
                         src={shot.src}
@@ -164,7 +164,7 @@ export default function CaseStudyPage() {
                         className="mx-auto block h-auto max-h-[70vh] w-auto max-w-full"
                       />
                     </div>
-                    <figcaption className="border-t border-[#DCE8F8] px-5 py-3 text-sm text-[#475569]">{shot.caption}</figcaption>
+                    <figcaption className="border-t border-(--border-color) px-5 py-3 text-sm text-(color:--text-body)">{shot.caption}</figcaption>
                   </figure>
                 ))}
               </div>
@@ -186,10 +186,10 @@ export default function CaseStudyPage() {
 
           {/* Tech */}
           <section className="mt-6">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-[#7B8AA3]">Technology used</h2>
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-(color:--text-muted)">Technology used</h2>
             <div className="mt-3 flex flex-wrap gap-2">
               {project.technologies.map((t) => (
-                <span key={t} className="rounded-lg border border-[#DCE8F8] bg-white px-2.5 py-1 font-mono text-xs text-[#2563EB]">
+                <span key={t} className="rounded-lg border border-(--border-color) bg-(--bg-surface) px-2.5 py-1 font-mono text-xs text-(color:--text-link)">
                   {t}
                 </span>
               ))}
@@ -197,9 +197,9 @@ export default function CaseStudyPage() {
           </section>
 
           {/* CTA */}
-          <section className="mt-12 rounded-3xl border border-[#DCE8F8] bg-gradient-to-br from-[#EAF2FF] to-white p-6 text-center sm:p-10">
-            <h2 className="font-display text-2xl font-extrabold text-[#0B1220] sm:text-3xl">Want something similar?</h2>
-            <p className="mx-auto mt-3 max-w-xl text-sm text-[#475569] sm:text-base">
+          <section className="mt-12 rounded-3xl border border-(--border-color) bg-gradient-to-br from-(--accent-tint) to-(--bg-surface) p-6 text-center sm:p-10">
+            <h2 className="font-display text-2xl font-extrabold text-(color:--text-heading) sm:text-3xl">Want something similar?</h2>
+            <p className="mx-auto mt-3 max-w-xl text-sm text-(color:--text-body) sm:text-base">
               Tell us about your idea on a free 30-minute call. You&apos;ll get honest advice, a recommended approach and a
               ballpark budget — no obligation.
             </p>
@@ -208,15 +208,15 @@ export default function CaseStudyPage() {
               <button
                 type="button"
                 onClick={() => navigate('/contact', { state: { service: project.shortTitle, description: `I'd like something similar to ${project.shortTitle}.` } })}
-                className="inline-flex items-center gap-2 rounded-2xl border border-[#DCE8F8] bg-white px-7 py-4 text-sm font-semibold text-[#0B1220] hover:border-[#2563EB] cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-2xl border border-(--border-color) bg-(--bg-surface) px-7 py-4 text-sm font-semibold text-(color:--text-heading) hover:border-[#2563EB] cursor-pointer"
               >
                 Get a written quote <ArrowRight className="h-4 w-4" />
               </button>
             </div>
             {service && (
-              <p className="mt-5 text-sm text-[#475569]">
+              <p className="mt-5 text-sm text-(color:--text-body)">
                 Related service:{' '}
-                <Link to={`/${service.slug}`} className="font-semibold text-[#2563EB] hover:underline">
+                <Link to={`/${service.slug}`} className="font-semibold text-(color:--text-link) hover:underline">
                   {service.navLabel}
                 </Link>
               </p>
@@ -226,13 +226,13 @@ export default function CaseStudyPage() {
           {/* Next project */}
           <Link
             to={`/work/${next.slug}`}
-            className="group mt-8 flex items-center justify-between gap-4 rounded-2xl border border-[#DCE8F8] bg-white p-5 no-underline hover:border-[#2563EB]"
+            className="group mt-8 flex items-center justify-between gap-4 rounded-2xl border border-(--border-color) bg-(--bg-surface) p-5 no-underline hover:border-[#2563EB]"
           >
             <div>
-              <div className="text-xs text-[#7B8AA3]">Next case study</div>
-              <div className="font-display text-lg font-bold text-[#0B1220] group-hover:text-[#2563EB]">{next.shortTitle}</div>
+              <div className="text-xs text-(color:--text-muted)">Next case study</div>
+              <div className="font-display text-lg font-bold text-(color:--text-heading) group-hover:text-(color:--text-link)">{next.shortTitle}</div>
             </div>
-            <ArrowRight className="h-5 w-5 text-[#2563EB] transition-transform group-hover:translate-x-1" />
+            <ArrowRight className="h-5 w-5 text-(color:--text-link) transition-transform group-hover:translate-x-1" />
           </Link>
         </article>
       </main>

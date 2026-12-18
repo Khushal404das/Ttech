@@ -63,16 +63,16 @@ export const SkyCloudsBackground: React.FC = () => {
 
           {/* Drifting translucent clouds (slow background) */}
           <motion.div style={{ x: layer2X, y: layer2Y }} className="absolute inset-0 will-change-transform opacity-60">
-            <div className="absolute top-12 -left-[40%] w-[180%] h-64 bg-gradient-to-r from-transparent via-white/50 to-transparent blur-2xl rounded-full" />
-            <div className="absolute top-48 -left-[20%] w-[160%] h-80 bg-gradient-to-r from-transparent via-white/40 to-transparent blur-3xl rounded-full" />
+            <div className="absolute top-12 -left-[40%] w-[180%] h-64 bg-gradient-to-r from-transparent via-(--bg-surface)/50 to-transparent blur-2xl rounded-full" />
+            <div className="absolute top-48 -left-[20%] w-[160%] h-80 bg-gradient-to-r from-transparent via-(--bg-surface)/40 to-transparent blur-3xl rounded-full" />
           </motion.div>
 
           {/* Floating cumulus puffs (medium speed drift) */}
           <motion.div style={{ x: layer3X }} className="absolute inset-0 will-change-transform">
-            <div className="absolute top-20 left-[-15%] w-[420px] h-[140px] bg-white/45 rounded-full blur-xl animate-drift-right-1" />
-            <div className="absolute top-64 left-[-25%] w-[580px] h-[180px] bg-white/40 rounded-full blur-2xl animate-drift-right-2" />
+            <div className="absolute top-20 left-[-15%] w-[420px] h-[140px] bg-(--bg-surface)/45 rounded-full blur-xl animate-drift-right-1" />
+            <div className="absolute top-64 left-[-25%] w-[580px] h-[180px] bg-(--bg-surface)/40 rounded-full blur-2xl animate-drift-right-2" />
             <div className="absolute top-36 left-[-10%] w-[350px] h-[120px] bg-sky-100/40 rounded-full blur-lg animate-drift-right-3" />
-            <div className="absolute top-96 left-[-30%] w-[700px] h-[220px] bg-white/50 rounded-full blur-3xl animate-drift-right-4" />
+            <div className="absolute top-96 left-[-30%] w-[700px] h-[220px] bg-(--bg-surface)/50 rounded-full blur-3xl animate-drift-right-4" />
           </motion.div>
         </>
       )}
@@ -81,8 +81,8 @@ export const SkyCloudsBackground: React.FC = () => {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(255,255,255,0.6),transparent_80%)]" />
 
       {/* Gradient transition into page content */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#F8FBFF]/35 to-[#F8FBFF]" />
-      <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-[#F8FBFF] to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-(--bg-page)/35 to-(--bg-page)" />
+      <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-(--bg-page) to-transparent" />
     </div>
   );
 };

@@ -14,13 +14,13 @@ export default function PrivacyPage() {
         description="Read the Ttech SOLUTIONS Privacy Policy. Learn how we handle your data, protect client confidentiality, and adhere to global data security standards."
         canonical="/privacy"
       />
-      <main className="flex-1 pt-24 pb-16 bg-[#F8FBFF]">
+      <main className="flex-1 pt-24 pb-16 bg-(--bg-page)">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
           <div className="mb-8">
             <Link
               to="/"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8] transition-colors"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-(color:--text-link) hover:text-(color:--text-link) transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
               Back to Home
@@ -28,25 +28,25 @@ export default function PrivacyPage() {
           </div>
 
           {/* Header */}
-          <div className="p-8 sm:p-12 rounded-3xl bg-white border border-[#DCE8F8] shadow-sm mb-12">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-[#EAF2FF] border border-[#DCE8F8] text-[#2563EB] text-xs font-semibold mb-4">
-              <ShieldCheck className="w-4 h-4 text-[#2563EB]" />
+          <div className="p-8 sm:p-12 rounded-3xl bg-(--bg-surface) border border-(--border-color) shadow-sm mb-12">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-(--accent-tint) border border-(--border-color) text-(color:--text-link) text-xs font-semibold mb-4">
+              <ShieldCheck className="w-4 h-4 text-(color:--text-link)" />
               <span>Trust & Data Protection</span>
             </div>
-            <h1 className="text-3xl sm:text-5xl font-extrabold text-[#0B1220] font-display tracking-tight mb-4">
+            <h1 className="text-3xl sm:text-5xl font-extrabold text-(color:--text-heading) font-display tracking-tight mb-4">
               Privacy Policy
             </h1>
-            <p className="text-sm text-[#475569] flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-[#2563EB]" />
+            <p className="text-sm text-(color:--text-body) flex items-center gap-2">
+              <Calendar className="w-4 h-4 text-(color:--text-link)" />
               <span>Last updated: {lastUpdated}</span>
             </p>
           </div>
 
           {/* Policy Content */}
-          <div className="p-8 sm:p-12 rounded-3xl bg-white border border-[#DCE8F8] shadow-sm space-y-10 text-[#475569] text-sm sm:text-base leading-relaxed">
+          <div className="p-8 sm:p-12 rounded-3xl bg-(--bg-surface) border border-(--border-color) shadow-sm space-y-10 text-(color:--text-body) text-sm sm:text-base leading-relaxed">
             <section>
-              <h2 className="text-xl sm:text-2xl font-bold text-[#0B1220] font-display mb-3 flex items-center gap-2.5">
-                <Eye className="w-5 h-5 text-[#2563EB]" />
+              <h2 className="text-xl sm:text-2xl font-bold text-(color:--text-heading) font-display mb-3 flex items-center gap-2.5">
+                <Eye className="w-5 h-5 text-(color:--text-link)" />
                 1. Information We Collect
               </h2>
               <p className="mb-3">
@@ -54,20 +54,20 @@ export default function PrivacyPage() {
               </p>
               <ul className="list-disc pl-6 space-y-2">
                 <li>
-                  <strong className="text-[#0B1220]">Inquiry Information:</strong> When you request a consultation, project estimate, or architectural proposal, we collect your name, email address, phone number, project specifications, and budget parameters.
+                  <strong className="text-(color:--text-heading)">Inquiry Information:</strong> When you request a consultation, project estimate, or architectural proposal, we collect your name, email address, phone number, project specifications, and budget parameters.
                 </li>
                 <li>
-                  <strong className="text-[#0B1220]">Technical & Usage Data:</strong> We may collect anonymous browser metadata, operating system details, device type, and referring URLs to optimize page performance and user experience.
+                  <strong className="text-(color:--text-heading)">Technical & Usage Data:</strong> We may collect anonymous browser metadata, operating system details, device type, and referring URLs to optimize page performance and user experience.
                 </li>
                 <li>
-                  <strong className="text-[#0B1220]">Client Project Assets:</strong> Source code, wireframes, database schemas, and architectural briefs shared under signed Non-Disclosure Agreements (NDAs).
+                  <strong className="text-(color:--text-heading)">Client Project Assets:</strong> Source code, wireframes, database schemas, and architectural briefs shared under signed Non-Disclosure Agreements (NDAs).
                 </li>
               </ul>
             </section>
 
             <section>
-              <h2 className="text-xl sm:text-2xl font-bold text-[#0B1220] font-display mb-3 flex items-center gap-2.5">
-                <Lock className="w-5 h-5 text-[#2563EB]" />
+              <h2 className="text-xl sm:text-2xl font-bold text-(color:--text-heading) font-display mb-3 flex items-center gap-2.5">
+                <Lock className="w-5 h-5 text-(color:--text-link)" />
                 2. How We Use Your Information
               </h2>
               <p className="mb-3">
@@ -85,8 +85,8 @@ export default function PrivacyPage() {
             </section>
 
             <section>
-              <h2 className="text-xl sm:text-2xl font-bold text-[#0B1220] font-display mb-3 flex items-center gap-2.5">
-                <Server className="w-5 h-5 text-[#2563EB]" />
+              <h2 className="text-xl sm:text-2xl font-bold text-(color:--text-heading) font-display mb-3 flex items-center gap-2.5">
+                <Server className="w-5 h-5 text-(color:--text-link)" />
                 3. Client Code & Intellectual Property Confidentiality
               </h2>
               <p>
@@ -95,7 +95,7 @@ export default function PrivacyPage() {
             </section>
 
             <section>
-              <h2 className="text-xl sm:text-2xl font-bold text-[#0B1220] font-display mb-3">
+              <h2 className="text-xl sm:text-2xl font-bold text-(color:--text-heading) font-display mb-3">
                 4. Cookies and Analytical Tracking
               </h2>
               <p className="mb-3">
@@ -103,10 +103,10 @@ export default function PrivacyPage() {
               </p>
               <ul className="list-disc pl-6 space-y-2">
                 <li>
-                  <strong className="text-[#0B1220]">Essential Cookies:</strong> Required for secure session persistence, CSRF protection, and form delivery.
+                  <strong className="text-(color:--text-heading)">Essential Cookies:</strong> Required for secure session persistence, CSRF protection, and form delivery.
                 </li>
                 <li>
-                  <strong className="text-[#0B1220]">Analytical Cookies:</strong> Used only with your consent to gather anonymous metrics on page load times and user interaction patterns.
+                  <strong className="text-(color:--text-heading)">Analytical Cookies:</strong> Used only with your consent to gather anonymous metrics on page load times and user interaction patterns.
                 </li>
               </ul>
               <p className="mt-3">
@@ -115,7 +115,7 @@ export default function PrivacyPage() {
             </section>
 
             <section>
-              <h2 className="text-xl sm:text-2xl font-bold text-[#0B1220] font-display mb-3">
+              <h2 className="text-xl sm:text-2xl font-bold text-(color:--text-heading) font-display mb-3">
                 5. Data Retention & Your Rights (GDPR & CCPA)
               </h2>
               <p className="mb-3">
@@ -130,27 +130,27 @@ export default function PrivacyPage() {
             </section>
 
             <section>
-              <h2 className="text-xl sm:text-2xl font-bold text-[#0B1220] font-display mb-3">
+              <h2 className="text-xl sm:text-2xl font-bold text-(color:--text-heading) font-display mb-3">
                 6. Contact Our Privacy & Security Officer
               </h2>
               <p className="mb-4">
                 If you have questions about this Privacy Policy or wish to exercise your data rights, please contact our team directly:
               </p>
-              <div className="p-6 rounded-2xl bg-[#F8FBFF] border border-[#DCE8F8] space-y-3">
+              <div className="p-6 rounded-2xl bg-(--bg-page) border border-(--border-color) space-y-3">
                 <div className="flex items-center gap-3">
-                  <Mail className="w-5 h-5 text-[#2563EB]" />
+                  <Mail className="w-5 h-5 text-(color:--text-link)" />
                   <a
                     href="mailto:teatech.solutionz@gmail.com"
-                    className="font-medium text-[#2563EB] hover:underline"
+                    className="font-medium text-(color:--text-link) hover:underline"
                   >
                     teatech.solutionz@gmail.com
                   </a>
                 </div>
                 <div className="flex items-center gap-3">
-                  <Phone className="w-5 h-5 text-[#2563EB]" />
+                  <Phone className="w-5 h-5 text-(color:--text-link)" />
                   <a
                     href="tel:+923489763998"
-                    className="font-medium text-[#2563EB] hover:underline"
+                    className="font-medium text-(color:--text-link) hover:underline"
                   >
                     +92 348 9763998
                   </a>

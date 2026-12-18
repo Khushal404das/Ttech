@@ -1,0 +1,166 @@
+/* Frame the original lockup inside the compact navigation bar. */
+.tt-brand {
+  position: relative;
+  display: block;
+  width: 180px;
+  flex: 0 1 auto;
+  min-width: 0;
+  aspect-ratio: 1460 / 660;
+  overflow: hidden;
+  border-radius: 6px;
+  mix-blend-mode: screen;
+  transition: filter .25s;
+}
+.tt-brand img {
+  position: absolute;
+  width: 121.51%;
+  max-width: none;
+  top: -10%;
+  left: -11.85%;
+  height: auto;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg,transparent,#000 10%,#000 92%,transparent),linear-gradient(transparent,#000 18%,#000 76%,transparent 88%);
+  mask-composite: intersect;
+}
+.tt-brand:is(:hover,:focus-visible) { filter: brightness(1.17); }
+.tt-brand:active { filter: brightness(1.35); }
+@media(max-width:1150px) { .tt-brand { width: 156px; } }
+@media(max-width:740px) { .tt-brand { width: min(40vw,144px); } }
+@media(max-width:365px) { .tt-tools .tt-btn svg { display:none; } }
+@media(prefers-reduced-motion:no-preference) {
+  .tt-glass-glint {
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    background:radial-gradient(circle at 16% 67%, #6efbffcc, #087cff66 6%, transparent 16%);
+    opacity:0;
+    animation:tt-glint 1.05s ease-out;
+  }
+  @keyframes tt-glint { 28% {opacity:1} }
+}
+
+/* The luminous area follows the pointer over the bowl of the glass cup. */
+.tt-cup-button {
+  position: absolute;
+  inset: 27% 8% 18% 16%;
+  border: 0;
+  border-radius: 42%;
+  background: radial-gradient(circle 100px at var(--spot, 43% 48%), #67dfff66, #036aff33 43%, transparent);
+  opacity: 0;
+  transition: opacity 0.24s;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.tt-hero-art .tt-cup-button:focus-visible {
+  outline: 0;
+  opacity: 1;
+}
+.tt-cup-button:focus-visible::after {
+  content: '';
+  position: absolute;
+  width: 19%;
+  aspect-ratio: 1;
+  left: 42.75%;
+  top: 48.4%;
+  transform: translate(-50%, -50%) rotate(-4deg);
+  border-radius: 21%;
+  outline: 2px solid #eaffff;
+  box-shadow: 0 0 16px #3dbaff;
+}
+.tt-cup-button:active {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .tt-cup-button:hover {
+    opacity: 1;
+  }
+}
+.tt-cup-light {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  pointer-events: none;
+  mask-image: linear-gradient(transparent, #000 15%, #000 89%, transparent);
+}
+.tt-power,
+.tt-current path,
+.tt-surge ellipse {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tt-power {
+    transform-origin: 369px 326px;
+    animation: tt-illuminate 0.96s ease-out;
+  }
+  .tt-current {
+    stroke: #d6ffff;
+    stroke-linecap: round;
+    stroke-width: 3;
+    filter: drop-shadow(0 0 3px #35e5ff) drop-shadow(0 0 6px #007bff);
+  }
+  .tt-current path {
+    stroke-dasharray: 21 110;
+    animation: tt-flow 0.76s ease-in-out;
+  }
+  .tt-current path.tt-plume {
+    animation-duration: 1.18s;
+    stroke: #79dcff;
+    stroke-width: 2;
+  }
+  .tt-surge ellipse {
+    transform-origin: 368px 529px;
+    animation: tt-echo 1.15s 0.22s ease-out;
+    stroke-width: 1.6;
+  }
+  @keyframes tt-illuminate {
+    0% {
+      opacity: 0;
+      transform: scale(0.22);
+    }
+    26% {
+      opacity: 0.95;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.32);
+    }
+  }
+  @keyframes tt-flow {
+    0% {
+      opacity: 0;
+      stroke-dashoffset: 21;
+    }
+    22%,
+    65% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      stroke-dashoffset: -100;
+    }
+  }
+  @keyframes tt-echo {
+    0% {
+      opacity: 0;
+      transform: scale(0.04);
+    }
+    14% {
+      opacity: 0.94;
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tt-cup-button {
+    --spot: 43% 48% !important;
+  }
+  .tt-cup-button:active + .tt-cup-light .tt-power {
+    opacity: 0.7;
+  }
+}

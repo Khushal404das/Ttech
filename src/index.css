@@ -1,9 +1,12 @@
 @import "tailwindcss";
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/dm-sans";
 
 /* =========================================================================
    CENTRAL DESIGN TOKENS — LIGHT WHITE + BLUE THEME
    ========================================================================= */
 @theme {
+  --font-sans: 'DM Sans Variable', sans-serif;
   --color-page: #F8FBFF;
   --color-surface: #FFFFFF;
   --color-tint: #F1F7FF;
@@ -57,8 +60,8 @@
   --dark-banner-body: #9AA3B8;
 
   /* Typography */
-  --font-display: 'Manrope', sans-serif;
-  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-display: 'Manrope Variable', sans-serif;
+  --font-body: 'DM Sans Variable', sans-serif;
   --font-code: 'JetBrains Mono', monospace;
 }
 

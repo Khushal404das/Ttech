@@ -47,10 +47,10 @@ const steps = [
 
 export const ProcessSection: React.FC = () => {
   return (
-    <section className="relative py-24 overflow-hidden border-t border-[#DCE8F8]/60 bg-[#F8FBFF]">
+    <section className="relative py-24 overflow-hidden border-t border-(--border-color)/60 bg-(--bg-page)">
       {/* Top / bottom lines */}
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#DCE8F8] to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#DCE8F8] to-transparent" />
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-(--border-color) to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-(--border-color) to-transparent" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
@@ -61,17 +61,17 @@ export const ProcessSection: React.FC = () => {
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.65 }}
         >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EAF2FF] border border-[#2563EB]/30 text-[#2563EB] text-xs font-semibold mb-4">
-            <Rocket className="w-3.5 h-3.5 text-[#2563EB]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-(--accent-tint) border border-[#2563EB]/30 text-(color:--text-link) text-xs font-semibold mb-4">
+            <Rocket className="w-3.5 h-3.5 text-(color:--text-link)" />
             <span>How We Work</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-[#0B1220] tracking-tight font-display mb-4">
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-(color:--text-heading) tracking-tight font-display mb-4">
             Our Proven{' '}
             <span className="bg-gradient-to-r from-[#3B82F6] to-[#1D4ED8] bg-clip-text text-transparent">
               Delivery Process
             </span>
           </h2>
-          <p className="text-[#7B8AA3] text-base sm:text-lg leading-relaxed">
+          <p className="text-(color:--text-muted) text-base sm:text-lg leading-relaxed">
             Every project follows our battle-tested five-phase framework — built for zero surprises and maximum client confidence.
           </p>
         </motion.div>
@@ -97,7 +97,7 @@ export const ProcessSection: React.FC = () => {
                   {/* Content card */}
                   <div className={`w-full lg:w-5/12 ${isRight ? 'lg:pr-16' : 'lg:pl-16'}`}>
                     <motion.div
-                      className="group relative p-6 sm:p-8 rounded-3xl bg-white border border-[#DCE8F8] hover:border-[#60A5FA]  transition-all duration-300 hover:shadow-xl"
+                      className="group relative p-6 sm:p-8 rounded-3xl bg-(--bg-surface) border border-(--border-color) hover:border-[#60A5FA]  transition-all duration-300 hover:shadow-xl"
                       whileHover={{ y: -4 }}
                     >
                       {/* Step number */}
@@ -108,10 +108,10 @@ export const ProcessSection: React.FC = () => {
                       <div className={`inline-flex p-3 rounded-2xl bg-gradient-to-br ${step.color} bg-opacity-10 shadow-lg ${step.glow} mb-4`}>
                         <Icon className="w-5 h-5 text-white" />
                       </div>
-                      <h3 className="text-xl font-bold text-[#0B1220] font-display mb-2 group-hover:text-[#2563EB] transition-colors">
+                      <h3 className="text-xl font-bold text-(color:--text-heading) font-display mb-2 group-hover:text-(color:--text-link) transition-colors">
                         {step.title}
                       </h3>
-                      <p className="text-[#7B8AA3] text-sm leading-relaxed">{step.desc}</p>
+                      <p className="text-(color:--text-muted) text-sm leading-relaxed">{step.desc}</p>
                     </motion.div>
                   </div>
 
