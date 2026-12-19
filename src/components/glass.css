@@ -45,6 +45,34 @@ html body .tt-header {
   top: 10px;
   margin-inline: max(2%, calc((100% - 1510px) / 2));
 }
+.tt-header {
+  border-radius: clamp(18px, 2vw, 24px);
+}
+.tt-header[data-scrolled='true'] {
+  -webkit-backdrop-filter: var(--diffuse);
+  backdrop-filter: var(--diffuse);
+}
+/* Fade the glass separately so the links stay sharp and never shift. */
+.tt-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  border: 1px solid var(--rim);
+  background: linear-gradient(115deg, var(--shine), transparent 53%), var(--frost-heavy);
+  box-shadow: var(--reflection);
+  opacity: 0;
+}
+.tt-header[data-scrolled='true']::before {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tt-header::before {
+    transition: opacity 220ms ease;
+  }
+}
 .tt-header .tt-bar {
   width: min(92%, 1400px);
   height: calc(var(--tt-header) - 10px);

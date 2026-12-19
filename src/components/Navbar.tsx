@@ -91,6 +91,13 @@ export function Navbar() {
   const clicked = useRef<MenuName | null>(null);
   const [panel, setPanel] = useState(false);
   const header = useRef<HTMLElement>(null);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 0);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, []);
   const buttons = useRef<Partial<Record<MenuName, HTMLButtonElement | null>>>({});
   useEffect(() => {
     setPanel(false);
@@ -130,6 +137,7 @@ export function Navbar() {
   return (
     <header
       className="tt-header"
+      data-scrolled={scrolled}
       ref={header}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget)) setOpen(null);
