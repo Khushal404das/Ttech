@@ -44,12 +44,6 @@ html
 html body .tt-header {
   top: 10px;
   margin-inline: max(2%, calc((100% - 1510px) / 2));
-  border: 1px solid var(--rim);
-  border-radius: 24px;
-  background: linear-gradient(115deg, var(--shine), transparent 53%), var(--frost-heavy);
-  box-shadow: var(--reflection);
-  -webkit-backdrop-filter: var(--diffuse);
-  backdrop-filter: var(--diffuse);
 }
 .tt-header .tt-bar {
   width: min(92%, 1400px);
@@ -214,7 +208,6 @@ html body .ref-road .lit article {
   }
   html body .tt-header {
     top: 6px;
-    border-radius: 19px;
   }
   .tt-hero-copy:before {
     inset: -17px -3vw;
@@ -257,7 +250,7 @@ html body .ref-road .lit article {
   }
 }
 
-/* A blurred header limits how much nested dropdowns can blur the page. */
+/* Keep open menus readable over page content. */
 html body .tt-header .tt-dropdown {
   background: linear-gradient(125deg, var(--shine), transparent 60%),
     color-mix(in srgb, var(--bg-surface) 98%, transparent);

@@ -33,9 +33,14 @@
   left: 0;
   right: 0;
   z-index: 45;
-  background: #050810f5;
-  border-bottom: 1px solid rgba(178, 198, 229, 0.14);
-  backdrop-filter: blur(20px);
+  background: transparent;
+}
+.tt-nav > a,
+.tt-nav-group > button {
+  text-shadow: 0 0 4px var(--bg-page), 0 1px 8px var(--bg-page);
+}
+.tt-menu span {
+  box-shadow: 0 0 4px var(--bg-page);
 }
 .tt-bar,
 .tt-nav,

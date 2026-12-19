@@ -61,8 +61,6 @@ html.dark {
 
 /* Daylight palette for the navigation, hero and technology strip. */
 .light .tt-header {
-  background: #ffffffef;
-  border-color: var(--border-color);
   color: var(--text-heading);
 }
 .light :is(.tt-header,.tt-drawer,.tt-footer) .tt-brand,
@@ -146,7 +144,6 @@ html:is(.light,.dark) .tt-scroll svg,
 html:is(.light,.dark) .tt-service-copy li svg {
   color: var(--accent-ink);
 }
-.dark .tt-header { background: rgb(4 15 33 / 95%); }
 .dark .tt-hero {
   background: radial-gradient(ellipse at 75% 55%, #06335566, transparent 53%),
               linear-gradient(115deg, var(--navy), #020916 74%);
