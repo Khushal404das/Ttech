@@ -10,6 +10,7 @@ import { CookieConsentBanner } from './CookieConsentBanner';
 import { Analytics } from './Analytics';
 import './studio.css';
 import './themes.css';
+import './glass.css';
 
 // Keep chat out of the initial mobile bundle.
 const QuickChatFAB = lazyWithRetry(() => import('./QuickChatFAB').then((m) => ({ default: m.QuickChatFAB })));

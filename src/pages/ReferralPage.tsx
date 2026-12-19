@@ -325,30 +325,32 @@ export default function ReferralPage() {
             <i />
             <i />
           </div>
-          <small>
-            <Handshake size={20} /> Ttech Solutionz referral program
-          </small>
-          <h1>
-            Refer a client.
-            <br />
-            <em>Earn up to 15%.</em>
-          </h1>
-          <p>
-            Know a business that needs a website, an app or AI automation? Introduce us and earn up to 15% of
-            the eligible amount paid on their first approved project.
-          </p>
-          <div className="ref-actions">
-            <Link className="tt-btn" to="#referral">
-              Submit a referral <ArrowDown size={18} />
-            </Link>
-            <a href={whatsapp} target="_blank" rel="noreferrer">
-              <MessageCircle size={19} />
-              Refer via WhatsApp
-              <ArrowUpRight size={16} />
-            </a>
-          </div>
-          <div className="ref-note">
-            No coding skills needed <span>·</span> Commission subject to approval
+          <div className="ref-window">
+            <small>
+              <Handshake size={20} /> Ttech Solutionz referral program
+            </small>
+            <h1>
+              Refer a client.
+              <br />
+              <em>Earn up to 15%.</em>
+            </h1>
+            <p>
+              Know a business that needs a website, an app or AI automation? Introduce us and earn up to 15%
+              of the eligible amount paid on their first approved project.
+            </p>
+            <div className="ref-actions">
+              <Link className="tt-btn" to="#referral">
+                Submit a referral <ArrowDown size={18} />
+              </Link>
+              <a href={whatsapp} target="_blank" rel="noreferrer">
+                <MessageCircle size={19} />
+                Refer via WhatsApp
+                <ArrowUpRight size={16} />
+              </a>
+            </div>
+            <div className="ref-note">
+              No coding skills needed <span>·</span> Commission subject to approval
+            </div>
           </div>
         </section>
         <div className="tt-wrap ref-body">
