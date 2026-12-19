@@ -127,6 +127,7 @@ ${PROJECTS.map((p) => `- [${p.title}](${SITE_URL}/work/${p.slug}): ${p.tagline} 
 
 ## Company
 
+- [Client referral program](${SITE_URL}/refer)
 - [FAQ: prices, timelines, payments, ownership](${SITE_URL}/faq)
 - [Home](${SITE_URL}/)
 - [Work](${SITE_URL}/work)

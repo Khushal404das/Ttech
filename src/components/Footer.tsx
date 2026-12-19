@@ -21,6 +21,7 @@ export function Footer({ onOpenConsultation }: { onOpenConsultation: () => void 
             <Link to="/work">Portfolio</Link>
             <Link to="/services#estimator">Cost estimator</Link>
             <Link to="/services#ai-consultant">AI consultant</Link>
+            <Link to="/refer">Refer a client</Link>
             <Link to="/faq">FAQs</Link>
           </div>
           <div className="tt-foot-links">

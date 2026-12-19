@@ -53,6 +53,7 @@ export default function PrivacyPage() {
                 At Ttech SOLUTIONS, we value your privacy and are committed to protecting the confidential information of our clients, prospective partners, and website visitors. We collect only the information necessary to provide software engineering and technical consulting services:
               </p>
               <ul className="list-disc pl-6 space-y-2">
+                <li>For referrals, we use the referrer’s name and email, the client’s business contact details and any project notes to review the introduction, contact the client and follow up with the referrer. Please obtain permission before sharing someone else’s details.</li>
                 <li>
                   <strong className="text-(color:--text-heading)">Inquiry Information:</strong> When you request a consultation, project estimate, or architectural proposal, we collect your name, email address, phone number, project specifications, and budget parameters.
                 </li>

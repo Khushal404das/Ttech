@@ -51,7 +51,7 @@ export const Layout: React.FC = () => {
     <LogoProvider>
       <div className="relative min-h-[100svh] bg-page text-body flex flex-col font-sans">
         <ScrollExperience />
-        {location.pathname !== '/' && <AnimatedBackground />}
+        {location.pathname !== '/' && location.pathname !== '/refer' && <AnimatedBackground />}
 
         <div className="relative z-10 flex flex-col min-h-[100svh]">
           <Navbar />

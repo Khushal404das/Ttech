@@ -20,6 +20,7 @@ const TermsPage = lazyWithRetry(() => import('./pages/TermsPage'));
 const NotFoundPage = lazyWithRetry(() => import('./pages/NotFoundPage'));
 const CaseStudyPage = lazyWithRetry(() => import('./pages/CaseStudyPage'));
 const LandingPage = lazyWithRetry(() => import('./pages/LandingPage'));
+const ReferralPage = lazyWithRetry(() => import('./pages/ReferralPage'));
 const FaqPage = lazyWithRetry(() => import('./pages/FaqPage'));
 
 export default function App() {
@@ -31,6 +32,7 @@ export default function App() {
         <Route path="/work"     element={<WorkPage />} />
         <Route path="/work/:slug" element={<CaseStudyPage />} />
         <Route path="/contact"  element={<ContactPage />} />
+        <Route path="/refer"    element={<ReferralPage />} />
         <Route path="/faq"      element={<FaqPage />} />
         <Route path="/privacy"  element={<PrivacyPage />} />
         <Route path="/terms"    element={<TermsPage />} />

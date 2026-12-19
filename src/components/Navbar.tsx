@@ -22,6 +22,7 @@ const menus = {
 };
 type MenuName = keyof typeof menus;
 const pages = [
+  { label: 'Refer', to: '/refer' },
   { label: 'Portfolio', to: '/work' },
   { label: 'About', to: '/#about' },
   { label: 'Contact', to: '/contact' },

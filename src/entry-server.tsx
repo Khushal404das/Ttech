@@ -40,6 +40,7 @@ export const routes: Route[] = [
     images: PROJECTS.filter((p) => p.image).map((p) => ({ src: p.image!.src, title: p.image!.alt })),
   },
   { path: '/contact', priority: 0.8, changefreq: 'monthly' },
+  { path: '/refer', priority: 0.8, changefreq: 'monthly' },
   { path: '/faq', priority: 0.8, changefreq: 'monthly' },
   ...LANDING_PAGES.map((p) => ({
     path: `/${p.slug}`,
